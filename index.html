@@ -43,4 +43,13 @@ async function delPost(id){if(!confirm('حذف؟'))return;await sb.from('posts')
 async function saveProf(){if(!user)return openAuth();let avatar_url;const f=document.getElementById('af').files[0];if(f){const path=`${user.id}/av_${Date.now()}.${f.name.split('.').pop()||'jpg'}`;const up=await sb.storage.from('videos').upload(path,f,{upsert:true});if(up.error)return toast(up.error.message);avatar_url=sb.storage.from('videos').getPublicUrl(path).data.publicUrl}const pl={display_name:document.getElementById('dn').value.trim(),username:document.getElementById('un').value.trim(),bio:document.getElementById('bio').value.trim()};if(avatar_url)pl.avatar_url=avatar_url;const{error}=await sb.from('profiles').update(pl).eq('id',user.id);if(error)return toast(error.message);toast('تم الحفظ');await loadFeed();loadProf()}
 (async()=>{applyTheme();await refreshAuth();await loadFeed()})()
 </script><script>if('serviceWorker' in navigator){window.addEventListener('load',()=>{navigator.serviceWorker.register('./sw.js').catch(()=>{});});}</script>
+  <script type="module">
+  import { watchAuth } from "./firebase-monttok.js";
+  watchAuth((u) => {
+    if (typeof toast === "function") {
+      toast(u ? "Firebase متصل: " + u.email : "Firebase جاهز (غير مسجل)");
+    }
+  });
+</script>
+
 </body></html>
