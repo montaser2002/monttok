@@ -51,5 +51,65 @@ async function saveProf(){if(!user)return openAuth();let avatar_url;const f=docu
     }
   });
 </script>
+<script type="module">
+  import { registerUser, loginUser, logoutUser } from "./firebase-monttok.js";
+
+  window.fbLogout = async () => {
+    try {
+      await logoutUser();
+      if (typeof toast === "function") toast("تم تسجيل الخروج");
+    } catch (e) {
+      if (typeof toast === "function") toast("خطأ بالخروج: " + (e.message || e));
+    }
+  };
+
+  function hookAuthModal() {
+    const emailInput = document.querySelector('input[placeholder*="البريد"], input[type="email"]');
+    const passInput = document.querySelector('input[placeholder*="كلمة المرور"], input[type="password"]');
+    const buttons = Array.from(document.querySelectorAll("button"));
+    const loginBtn = buttons.find((b) => b.textContent.trim() === "دخول");
+    const regBtn = buttons.find((b) => b.textContent.trim() === "تسجيل");
+
+    if (loginBtn && !loginBtn.dataset.fbBound) {
+      loginBtn.dataset.fbBound = "1";
+      loginBtn.addEventListener("click", async (ev) => {
+        ev.preventDefault();
+        ev.stopPropagation();
+        const email = emailInput?.value?.trim() || "";
+        const pass = passInput?.value || "";
+        if (!email || !pass) return toast?.("اكتب البريد وكلمة المرور");
+        try {
+          await loginUser(email, pass);
+          if (typeof closeAuth === "function") closeAuth();
+          toast?.("تم تسجيل الدخول");
+        } catch (e) {
+          toast?.("فشل الدخول: " + (e.message || e));
+        }
+      }, true);
+    }
+
+    if (regBtn && !regBtn.dataset.fbBound) {
+      regBtn.dataset.fbBound = "1";
+      regBtn.addEventListener("click", async (ev) => {
+        ev.preventDefault();
+        ev.stopPropagation();
+        const email = emailInput?.value?.trim() || "";
+        const pass = passInput?.value || "";
+        if (!email || !pass) return toast?.("اكتب البريد وكلمة المرور");
+        try {
+          await registerUser(email, pass);
+          if (typeof closeAuth === "function") closeAuth();
+          toast?.("تم إنشاء الحساب");
+        } catch (e) {
+          toast?.("فشل التسجيل: " + (e.message || e));
+        }
+      }, true);
+    }
+  }
+
+  const obs = new MutationObserver(hookAuthModal);
+  obs.observe(document.body, { childList: true, subtree: true });
+  hookAuthModal();
+</script>
 
 </body></html>
