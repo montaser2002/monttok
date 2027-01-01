@@ -6,14 +6,14 @@
   <title>MontTok</title>
   <style>
     :root {
-      --bg: #0b0b0e;
-      --panel: #14141a;
-      --panel-2: #1d1d26;
-      --border: #2b2b38;
+      --bg: #000000;
+      --surface: #121216;
+      --surface-2: #1c1c24;
+      --line: #292935;
       --text: #ffffff;
-      --muted: #a1a1b2;
+      --muted: #9e9eb0;
       --accent: #fe2c55;
-      --nav-h: 64px;
+      --nav-h: 58px;
     }
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     html, body {
@@ -22,164 +22,308 @@
       font-family: system-ui, -apple-system, sans-serif;
       overflow: hidden;
     }
+
+    /* Views */
     .view {
       display: none;
       position: fixed;
       inset: 0 0 var(--nav-h) 0;
-      overflow-y: auto;
       background: var(--bg);
+      overflow-y: auto;
+      z-index: 1;
     }
     .view.active { display: block; }
 
-    /* Feed */
+    /* TikTok Feed */
     #view-home.active {
       display: flex;
       flex-direction: column;
       overflow-y: scroll;
       scroll-snap-type: y mandatory;
     }
+    .top-tabs {
+      position: fixed;
+      top: 14px;
+      left: 0;
+      right: 0;
+      display: flex;
+      justify-content: center;
+      gap: 22px;
+      z-index: 20;
+      pointer-events: none;
+    }
+    .top-tabs span {
+      pointer-events: auto;
+      font-size: 16px;
+      font-weight: 700;
+      color: rgba(255,255,255,.65);
+      text-shadow: 0 1px 6px rgba(0,0,0,.8);
+      cursor: pointer;
+      position: relative;
+      padding-bottom: 4px;
+    }
+    .top-tabs span.active { color: #fff; }
+    .top-tabs span.active::after {
+      content: "";
+      position: absolute;
+      left: 15%; right: 15%; bottom: 0;
+      height: 2.5px;
+      background: #fff;
+      border-radius: 2px;
+    }
+
     .post {
       position: relative;
       width: 100%;
       min-height: 100%;
       scroll-snap-align: start;
-      display: flex;
-      align-items: center;
-      justify-content: center;
       background: #000;
+      overflow: hidden;
     }
     .post video {
       width: 100%;
       height: 100%;
       object-fit: cover;
+      display: block;
     }
-    .post-meta {
+
+    /* Right/Left TikTok Action Rail */
+    .rail {
       position: absolute;
-      right: 14px;
+      left: 10px;
       bottom: 24px;
-      left: 78px;
-      text-shadow: 0 2px 10px rgba(0,0,0,.85);
-    }
-    .author-row {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 8px;
-    }
-    .author-row img {
-      width: 42px; height: 42px; border-radius: 50%;
-      object-fit: cover; border: 2px solid #fff; background: var(--panel-2);
-    }
-    .actions {
-      position: absolute;
-      left: 12px;
-      bottom: 28px;
       display: flex;
       flex-direction: column;
-      gap: 14px;
       align-items: center;
+      gap: 16px;
+      z-index: 15;
     }
-    .act-btn {
-      background: rgba(20,20,26,.78);
-      color: #fff;
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      padding: 8px 12px;
-      font-size: 13px;
+    .avatar-wrap {
+      position: relative;
+      width: 50px;
+      height: 50px;
+      margin-bottom: 4px;
       cursor: pointer;
     }
-    .act-btn.danger { background: rgba(254,44,85,.22); border-color: var(--accent); }
+    .avatar-wrap img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid #fff;
+      background: var(--surface-2);
+    }
+    .follow-plus {
+      position: absolute;
+      left: 50%;
+      bottom: -8px;
+      transform: translateX(-50%);
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #fff;
+      font-size: 14px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid #000;
+    }
+    .follow-plus.following {
+      background: #22c55e;
+      font-size: 11px;
+    }
+    .rail-btn {
+      background: none;
+      border: 0;
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      cursor: pointer;
+      padding: 0;
+      text-shadow: 0 2px 8px rgba(0,0,0,.85);
+    }
+    .rail-ico {
+      font-size: 29px;
+      line-height: 1;
+      transition: transform .15s ease;
+    }
+    .rail-btn.liked .rail-ico { color: var(--accent); transform: scale(1.12); }
+    .rail-btn.saved .rail-ico { color: #facc15; }
+    .rail-cnt { font-size: 12px; font-weight: 700; }
 
-    /* Profile & Inbox */
-    .page { padding: 18px 16px 32px; }
+    /* Bottom Caption */
+    .caption {
+      position: absolute;
+      right: 14px;
+      left: 76px;
+      bottom: 22px;
+      z-index: 12;
+      text-shadow: 0 2px 10px rgba(0,0,0,.9);
+    }
+    .caption .handle { font-weight: 800; font-size: 15px; margin-bottom: 5px; cursor: pointer; }
+    .caption .desc { font-size: 14px; line-height: 1.4; color: rgba(255,255,255,.95); }
+
+    /* User Profile Sheet / Page */
+    .page { padding: 16px 14px 28px; }
+    .back-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 14px;
+    }
+    .profile-top {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .profile-top img {
+      width: 84px; height: 84px; border-radius: 50%;
+      object-fit: cover; border: 2px solid #fff; background: var(--surface-2);
+    }
+    .stats {
+      display: flex;
+      gap: 24px;
+      justify-content: center;
+      margin: 6px 0;
+    }
+    .stats div { text-align: center; }
+    .stats strong { display: block; font-size: 16px; }
+    .stats span { font-size: 12px; color: var(--muted); }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4px;
+      margin-top: 12px;
+    }
+    .tile {
+      position: relative;
+      aspect-ratio: 3/4;
+      background: var(--surface);
+      overflow: hidden;
+      cursor: pointer;
+    }
+    .tile video { width: 100%; height: 100%; object-fit: cover; }
+    .tile-del {
+      position: absolute;
+      top: 6px; left: 6px;
+      background: rgba(0,0,0,.72);
+      color: #fff; border: 0; border-radius: 6px;
+      padding: 3px 6px; font-size: 11px; cursor: pointer;
+    }
+
     .card {
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 16px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 14px;
       padding: 14px;
       margin-bottom: 12px;
     }
-    .profile-head { display: flex; align-items: center; gap: 12px; }
-    .profile-head img {
-      width: 64px; height: 64px; border-radius: 50%; object-fit: cover;
-      border: 2px solid var(--accent); background: var(--panel-2);
-    }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-      margin-top: 12px;
-    }
-    .grid-item {
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      overflow: hidden;
-      padding: 8px;
-    }
-    .grid-item video { width: 100%; height: 150px; object-fit: cover; border-radius: 10px; background: #000; }
     .btn {
       background: var(--accent); color: #fff; border: 0;
-      border-radius: 10px; padding: 9px 12px; font-weight: 700; cursor: pointer;
+      border-radius: 10px; padding: 10px 14px; font-weight: 700; cursor: pointer;
     }
-    .btn.sec { background: var(--panel-2); border: 1px solid var(--border); }
-    .btn.sm { padding: 6px 10px; font-size: 12px; margin-top: 8px; width: 100%; }
+    .btn.sec { background: var(--surface-2); border: 1px solid var(--line); }
 
-    /* Comments sheet */
-    #comments-modal {
+    /* TikTok Comments Sheet */
+    #cmt-backdrop {
       display: none;
       position: fixed;
-      left: 0; right: 0; bottom: var(--nav-h);
-      max-height: 62vh;
-      background: var(--panel);
-      border-top: 1px solid var(--border);
-      border-radius: 18px 18px 0 0;
-      z-index: 50;
-      flex-direction: column;
+      inset: 0;
+      background: rgba(0,0,0,.55);
+      z-index: 60;
     }
-    #comments-modal.open { display: flex; }
+    #cmt-backdrop.open { display: block; }
+    #cmt-sheet {
+      position: fixed;
+      left: 0; right: 0; bottom: 0;
+      height: 70vh;
+      background: var(--surface);
+      border-radius: 18px 18px 0 0;
+      z-index: 70;
+      display: flex;
+      flex-direction: column;
+      transform: translateY(105%);
+      transition: transform .22s ease;
+    }
+    #cmt-sheet.open { transform: translateY(0); }
     .cmt-head {
-      display: flex; justify-content: space-between; align-items: center;
-      padding: 12px 16px; border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 13px 16px; border-bottom: 1px solid var(--line); font-weight: 700;
     }
     #cmt-list {
-      padding: 12px 16px; overflow-y: auto; flex: 1;
-      display: flex; flex-direction: column; gap: 8px;
+      flex: 1; overflow-y: auto; padding: 12px 16px;
+      display: flex; flex-direction: column; gap: 12px;
     }
-    .cmt-item { background: var(--panel-2); padding: 9px 12px; border-radius: 12px; font-size: 14px; }
+    .cmt-row { display: flex; gap: 10px; align-items: flex-start; }
+    .cmt-row img { width: 34px; height: 34px; border-radius: 50%; object-fit: cover; }
+    .cmt-body { flex: 1; }
+    .cmt-user { font-size: 12px; color: var(--muted); font-weight: 700; }
+    .cmt-txt { font-size: 14px; margin-top: 2px; }
     #cmt-form {
-      display: flex; gap: 8px; padding: 10px 12px;
-      border-top: 1px solid var(--border); background: #0f0f14;
+      display: flex; gap: 8px; padding: 10px 12px 14px;
+      border-top: 1px solid var(--line); background: #0b0b0e;
     }
     #cmt-input {
-      flex: 1; min-width: 0; background: var(--panel-2); color: #fff;
-      border: 1px solid var(--border); border-radius: 999px; padding: 10px 14px;
+      flex: 1; background: var(--surface-2); color: #fff;
+      border: 1px solid var(--line); border-radius: 999px;
+      padding: 10px 14px; font-size: 15px; outline: none;
     }
 
-    /* Bottom nav */
+    /* Bottom Nav */
     nav {
       position: fixed; left: 0; right: 0; bottom: 0; height: var(--nav-h);
-      background: #0d0d12; border-top: 1px solid var(--border);
-      display: grid; grid-template-columns: repeat(4, 1fr); z-index: 40;
+      background: #000; border-top: 1px solid #1c1c22;
+      display: grid; grid-template-columns: repeat(5, 1fr); z-index: 40;
     }
     nav button {
       background: none; border: 0; color: var(--muted);
-      font-size: 13px; font-weight: 600; cursor: pointer;
+      font-size: 11px; font-weight: 700; cursor: pointer;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
     }
     nav button.active { color: #fff; }
+    .plus-pill {
+      background: #fff; color: #000;
+      width: 42px; height: 28px; border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 20px; font-weight: 900;
+      box-shadow: -3px 0 0 #25f4ee, 3px 0 0 var(--accent);
+    }
   </style>
 </head>
 <body>
 
+  <div class="top-tabs" id="top-tabs">
+    <span data-feed="following">أتابعه</span>
+    <span data-feed="foryou" class="active">لك</span>
+  </div>
+
   <section id="view-home" class="view active"></section>
+
+  <section id="view-friends" class="view">
+    <div class="page">
+      <div class="card">
+        <h3>الأصدقاء والمتابَعون</h3>
+        <div id="friends-list" style="display:flex;flex-direction:column;gap:10px;"></div>
+      </div>
+    </div>
+  </section>
 
   <section id="view-upload" class="view">
     <div class="page">
       <div class="card">
-        <h3>نشر مقطع جديد</h3>
-        <input id="up-title" type="text" placeholder="وصف المقطع" style="width:100%;padding:10px;border-radius:10px;border:1px solid var(--border);background:var(--panel-2);color:#fff;margin-bottom:10px;" />
+        <h3>نشر مقطع</h3>
+        <input id="up-title" type="text" placeholder="أضف وصفاً..." style="width:100%;padding:11px;border-radius:10px;border:1px solid var(--line);background:var(--surface-2);color:#fff;margin-bottom:10px;" />
         <input id="up-file" type="file" accept="video/*" style="width:100%;margin-bottom:12px;" />
-        <button id="up-btn" class="btn" style="width:100%;">نشر الآن</button>
+        <button id="up-btn" class="btn" style="width:100%;">نشر</button>
       </div>
     </div>
   </section>
@@ -187,10 +331,10 @@
   <section id="view-inbox" class="view">
     <div class="page">
       <div class="card">
-        <h3>الرسائل والوارد</h3>
+        <h3>الوارد والرسائل</h3>
         <div id="msg-list" style="display:flex;flex-direction:column;gap:8px;margin-bottom:12px;"></div>
         <form id="msg-form" style="display:flex;gap:8px;">
-          <input id="msg-input" type="text" placeholder="اكتب رسالة..." required style="flex:1;padding:10px;border-radius:10px;border:1px solid var(--border);background:var(--panel-2);color:#fff;" />
+          <input id="msg-input" type="text" placeholder="إرسال رسالة..." required style="flex:1;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--surface-2);color:#fff;" />
           <button class="btn" type="submit">إرسال</button>
         </form>
       </div>
@@ -199,187 +343,304 @@
 
   <section id="view-profile" class="view">
     <div class="page">
-      <div class="card profile-head">
-        <img id="pf-avatar" alt="صورة الناشر" />
-        <div>
-          <strong id="pf-name">أبا سرحان</strong>
-          <div style="color:var(--muted);font-size:13px;">@monttok</div>
+      <div class="back-bar" id="pf-back-bar" style="display:none;">
+        <button class="btn sec" id="pf-back-btn">← رجوع للرئيسية</button>
+        <strong id="pf-bar-title">الملف الشخصي</strong>
+        <span></span>
+      </div>
+      <div class="profile-top">
+        <img id="pf-avatar" alt="صورة الحساب" />
+        <strong id="pf-name" style="font-size:18px;"></strong>
+        <span id="pf-handle" style="color:var(--muted);font-size:13px;"></span>
+        <div class="stats">
+          <div><strong id="pf-following">0</strong><span>أتابع</span></div>
+          <div><strong id="pf-followers">0</strong><span>متابعون</span></div>
+          <div><strong id="pf-likes">0</strong><span>إعجابات</span></div>
         </div>
+        <div id="pf-actions" style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;"></div>
       </div>
-      <div class="card">
-        <label style="display:block;margin-bottom:8px;font-size:14px;">تغيير صورة الملف الشخصي</label>
-        <input id="pf-file" type="file" accept="image/*" />
-      </div>
-      <h3>مقاطعي (<span id="pf-count">0</span>)</h3>
       <div id="pf-grid" class="grid"></div>
     </div>
   </section>
 
-  <div id="comments-modal">
+  <div id="cmt-backdrop"></div>
+  <div id="cmt-sheet">
     <div class="cmt-head">
-      <strong>التعليقات</strong>
-      <button id="cmt-close" class="btn sec" style="padding:4px 10px;">✕</button>
+      <span id="cmt-title">0 تعليق</span>
+      <button id="cmt-close" style="background:none;border:0;color:#fff;font-size:20px;cursor:pointer;">✕</button>
     </div>
     <div id="cmt-list"></div>
     <form id="cmt-form">
-      <input id="cmt-input" type="text" placeholder="اكتب تعليقك..." required />
+      <input id="cmt-input" type="text" placeholder="أضف تعليقاً..." required />
       <button class="btn" type="submit">إرسال</button>
     </form>
   </div>
 
   <nav>
-    <button data-tab="home" class="active">الرئيسية</button>
-    <button data-tab="upload">نشر</button>
-    <button data-tab="inbox">الرسائل</button>
-    <button data-tab="profile">الملف</button>
+    <button data-tab="home" class="active"><span>🏠</span><span>الرئيسية</span></button>
+    <button data-tab="friends"><span>👥</span><span>الأصدقاء</span></button>
+    <button data-tab="upload"><span class="plus-pill">+</span></button>
+    <button data-tab="inbox"><span>💬</span><span>الوارد</span></button>
+    <button data-tab="profile"><span>👤</span><span>الملف</span></button>
   </nav>
 
   <script>
-    const DEFAULT_AVATAR = "data:image/svg+xml;utf8," + encodeURIComponent(
-      '<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120"><rect width="120" height="120" fill="#252533"/><circle cx="60" cy="45" r="22" fill="#fe2c55"/><rect x="24" y="76" width="72" height="34" rx="17" fill="#fe2c55"/></svg>'
+    const AVA = (bg, fg, label) => "data:image/svg+xml;utf8," + encodeURIComponent(
+      `<svg xmlns="http://www.w3.org/2000/svg" width="140" height="140"><rect width="140" height="140" fill="${bg}"/><circle cx="70" cy="52" r="26" fill="${fg}"/><rect x="28" y="88" width="84" height="38" rx="19" fill="${fg}"/><text x="70" y="135" font-size="14" text-anchor="middle" fill="#fff">${label}</text></svg>`
     );
 
-    const STORE_KEY = "monttok_state_v1";
-    const defaultState = () => ({
-      avatar: DEFAULT_AVATAR,
+    const USERS = {
+      me: { id: "me", name: "أبا سرحان", handle: "@monttok", avatar: AVA("#1f1f2b", "#fe2c55", "ME"), followers: 120 },
+      ali: { id: "ali", name: "علي الأنباري", handle: "@ali_anbar", avatar: AVA("#162436", "#25f4ee", "ALI"), followers: 480 },
+      sara: { id: "sara", name: "سارة", handle: "@sara_v", avatar: AVA("#31192b", "#f472b6", "SAR"), followers: 910 }
+    };
+
+    const KEY = "monttok_tt_v1";
+    const initState = () => ({
+      feedMode: "foryou",
+      following: ["ali"],
+      viewingUserId: "me",
       posts: [
         {
-          id: "demo-1",
-          title: "مقطع تجريبي — جرّب التعليق أو الحذف",
+          id: "p1", userId: "ali",
+          title: "لقطة سريعة من الفلوجه #monttok",
           src: "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4",
-          likes: 1,
-          comments: ["أهلاً بك في MontTok"]
+          likes: 24, liked: false, saved: false,
+          comments: [{ userId: "sara", text: "رهيب التصوير 🔥" }]
+        },
+        {
+          id: "p2", userId: "me",
+          title: "تجربة النظام الجديد لـ MontTok",
+          src: "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4",
+          likes: 12, liked: false, saved: false,
+          comments: []
         }
       ],
-      messages: ["مرحباً بك في صندوق الرسائل."]
+      messages: ["مرحباً بك في MontTok"]
     });
 
     let state = (() => {
-      try { return { ...defaultState(), ...JSON.parse(localStorage.getItem(STORE_KEY) || "{}") }; }
-      catch { return defaultState(); }
+      try { return { ...initState(), ...JSON.parse(localStorage.getItem(KEY) || "{}") }; }
+      catch { return initState(); }
     })();
 
     let activePostId = null;
-
-    function save() {
-      try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch {}
-    }
+    const saveState = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch {} };
+    const esc = s => String(s).replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
 
     function switchTab(tab) {
       document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
       document.querySelectorAll("nav button").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
       document.getElementById("view-" + tab)?.classList.add("active");
-      document.getElementById("comments-modal").classList.remove("open");
-      renderAll();
+      document.getElementById("top-tabs").style.display = tab === "home" ? "flex" : "none";
+      if (tab === "profile") {
+        state.viewingUserId = "me";
+        renderProfile();
+      }
+      if (tab === "friends") renderFriends();
+      if (tab === "inbox") renderInbox();
     }
 
-    document.querySelectorAll("nav button").forEach(btn => {
-      btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+    document.querySelectorAll("nav button").forEach(b => b.addEventListener("click", () => switchTab(b.dataset.tab)));
+
+    document.querySelectorAll("#top-tabs span").forEach(sp => {
+      sp.addEventListener("click", () => {
+        state.feedMode = sp.dataset.feed;
+        document.querySelectorAll("#top-tabs span").forEach(x => x.classList.toggle("active", x === sp));
+        saveState();
+        renderFeed();
+      });
     });
 
-    function deletePost(id) {
-      state.posts = state.posts.filter(p => p.id !== id);
-      if (activePostId === id) {
-        activePostId = null;
-        document.getElementById("comments-modal").classList.remove("open");
-      }
-      save();
-      renderAll();
-    }
+    window.openUserProfile = (userId, fromFeed = false) => {
+      state.viewingUserId = userId;
+      document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+      document.getElementById("view-profile").classList.add("active");
+      document.getElementById("top-tabs").style.display = "none";
+      document.getElementById("pf-back-bar").style.display = fromFeed ? "flex" : "none";
+      renderProfile();
+    };
 
-    function openComments(id) {
-      activePostId = id;
-      renderComments();
-      document.getElementById("comments-modal").classList.add("open");
-      setTimeout(() => document.getElementById("cmt-input").focus(), 80);
-    }
+    document.getElementById("pf-back-btn").onclick = () => switchTab("home");
 
-    function renderComments() {
-      const list = document.getElementById("cmt-list");
-      const post = state.posts.find(p => p.id === activePostId);
-      if (!post) { list.innerHTML = ""; return; }
-      list.innerHTML = post.comments.length
-        ? post.comments.map(c => `<div class="cmt-item">${escapeHtml(c)}</div>`).join("")
-        : '<div style="color:var(--muted);text-align:center;padding:12px;">لا توجد تعليقات بعد</div>';
-      list.scrollTop = list.scrollHeight;
-    }
+    window.toggleFollow = (userId) => {
+      if (userId === "me") return;
+      if (state.following.includes(userId)) state.following = state.following.filter(x => x !== userId);
+      else state.following.push(userId);
+      saveState();
+      renderFeed();
+      renderProfile();
+      renderFriends();
+    };
 
-    function escapeHtml(s) {
-      return String(s).replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
-    }
-
-    function renderFeed() {
-      const home = document.getElementById("view-home");
-      if (!state.posts.length) {
-        home.innerHTML = '<div style="margin:auto;text-align:center;color:var(--muted);padding:24px;">لا توجد مقاطع حالياً. اضغط «نشر» لإضافة مقطع.</div>';
-        return;
-      }
-      home.innerHTML = state.posts.map(p => `
-        <article class="post">
-          <video src="${p.src}" playsinline loop muted autoplay controls></video>
-          <div class="post-meta">
-            <div class="author-row">
-              <img src="${state.avatar || DEFAULT_AVATAR}" alt="الناشر" />
-              <strong>أبا سرحان</strong>
-            </div>
-            <div>${escapeHtml(p.title || "")}</div>
-          </div>
-          <div class="actions">
-            <button class="act-btn" onclick="likePost('${p.id}')">♥ ${p.likes}</button>
-            <button class="act-btn" onclick="openComments('${p.id}')">💬 ${p.comments.length}</button>
-            <button class="act-btn danger" onclick="deletePost('${p.id}')">🗑 حذف</button>
-          </div>
-        </article>
-      `).join("");
-    }
-
-    window.likePost = (id) => {
+    window.toggleLike = (id) => {
       const p = state.posts.find(x => x.id === id);
       if (!p) return;
-      p.likes += 1;
-      save();
+      p.liked = !p.liked;
+      p.likes += p.liked ? 1 : -1;
+      saveState();
       renderFeed();
     };
 
-    function renderProfile() {
-      document.getElementById("pf-avatar").src = state.avatar || DEFAULT_AVATAR;
-      document.getElementById("pf-count").textContent = state.posts.length;
-      const grid = document.getElementById("pf-grid");
-      grid.innerHTML = state.posts.map(p => `
-        <div class="grid-item">
-          <video src="${p.src}" muted playsinline></video>
-          <div style="font-size:12px;margin-top:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(p.title || "")}</div>
-          <button class="btn sec sm" onclick="deletePost('${p.id}')">حذف نهائي</button>
-        </div>
-      `).join("");
-    }
+    window.toggleSave = (id) => {
+      const p = state.posts.find(x => x.id === id);
+      if (!p) return;
+      p.saved = !p.saved;
+      saveState();
+      renderFeed();
+    };
 
-    function renderInbox() {
-      const box = document.getElementById("msg-list");
-      box.innerHTML = state.messages.map(m => `<div class="cmt-item">${escapeHtml(m)}</div>`).join("");
-    }
-
-    function renderAll() {
+    window.deletePost = (id) => {
+      state.posts = state.posts.filter(x => x.id !== id);
+      saveState();
       renderFeed();
       renderProfile();
-      renderInbox();
-      if (activePostId) renderComments();
-    }
+    };
 
-    document.getElementById("cmt-close").onclick = () => document.getElementById("comments-modal").classList.remove("open");
+    window.openComments = (id) => {
+      activePostId = id;
+      renderComments();
+      document.getElementById("cmt-backdrop").classList.add("open");
+      document.getElementById("cmt-sheet").classList.add("open");
+      setTimeout(() => document.getElementById("cmt-input").focus(), 120);
+    };
+
+    function closeComments() {
+      document.getElementById("cmt-backdrop").classList.remove("open");
+      document.getElementById("cmt-sheet").classList.remove("open");
+    }
+    document.getElementById("cmt-backdrop").onclick = closeComments;
+    document.getElementById("cmt-close").onclick = closeComments;
+
+    function renderComments() {
+      const p = state.posts.find(x => x.id === activePostId);
+      if (!p) return;
+      document.getElementById("cmt-title").textContent = `${p.comments.length} تعليق`;
+      const list = document.getElementById("cmt-list");
+      list.innerHTML = p.comments.length
+        ? p.comments.map(c => {
+            const u = USERS[c.userId] || USERS.me;
+            return `<div class="cmt-row"><img src="${u.avatar}" /><div class="cmt-body"><div class="cmt-user">${esc(u.name)}</div><div class="cmt-txt">${esc(c.text)}</div></div></div>`;
+          }).join("")
+        : `<div style="color:var(--muted);text-align:center;padding:24px 0;">كن أول من يعلق</div>`;
+      list.scrollTop = list.scrollHeight;
+    }
 
     document.getElementById("cmt-form").onsubmit = (e) => {
       e.preventDefault();
       const inp = document.getElementById("cmt-input");
       const val = inp.value.trim();
-      const post = state.posts.find(p => p.id === activePostId);
-      if (!val || !post) return;
-      post.comments.push(val);
+      const p = state.posts.find(x => x.id === activePostId);
+      if (!val || !p) return;
+      p.comments.push({ userId: "me", text: val });
       inp.value = "";
-      save();
+      saveState();
       renderComments();
       renderFeed();
     };
+
+    function renderFeed() {
+      const home = document.getElementById("view-home");
+      const list = state.feedMode === "following"
+        ? state.posts.filter(p => state.following.includes(p.userId) || p.userId === "me")
+        : state.posts;
+
+      if (!list.length) {
+        home.innerHTML = `<div style="margin:auto;color:var(--muted);text-align:center;padding:24px;">لا توجد مقاطع في «أتابعه» حالياً</div>`;
+        return;
+      }
+
+      home.innerHTML = list.map(p => {
+        const u = USERS[p.userId] || USERS.me;
+        const isFollow = state.following.includes(u.id);
+        return `
+          <article class="post">
+            <video src="${p.src}" playsinline loop muted autoplay></video>
+            <div class="rail">
+              <div class="avatar-wrap" onclick="openUserProfile('${u.id}', true)">
+                <img src="${u.avatar}" alt="${esc(u.name)}" />
+                ${u.id !== "me" ? `<div class="follow-plus ${isFollow ? "following" : ""}" onclick="event.stopPropagation();toggleFollow('${u.id}')">${isFollow ? "✓" : "+"}</div>` : ""}
+              </div>
+              <button class="rail-btn ${p.liked ? "liked" : ""}" onclick="toggleLike('${p.id}')">
+                <span class="rail-ico">♥</span>
+                <span class="rail-cnt">${p.likes}</span>
+              </button>
+              <button class="rail-btn" onclick="openComments('${p.id}')">
+                <span class="rail-ico">💬</span>
+                <span class="rail-cnt">${p.comments.length}</span>
+              </button>
+              <button class="rail-btn ${p.saved ? "saved" : ""}" onclick="toggleSave('${p.id}')">
+                <span class="rail-ico">🔖</span>
+                <span class="rail-cnt">${p.saved ? "محفوظ" : "حفظ"}</span>
+              </button>
+              ${p.userId === "me" ? `<button class="rail-btn" onclick="deletePost('${p.id}')"><span class="rail-ico">🗑</span><span class="rail-cnt">حذف</span></button>` : ""}
+            </div>
+            <div class="caption">
+              <div class="handle" onclick="openUserProfile('${u.id}', true)">${esc(u.name)}</div>
+              <div class="desc">${esc(p.title)}</div>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function renderProfile() {
+      const u = USERS[state.viewingUserId] || USERS.me;
+      const mine = state.posts.filter(p => p.userId === u.id);
+      const totalLikes = mine.reduce((a, b) => a + b.likes, 0);
+      const isFollow = state.following.includes(u.id);
+
+      document.getElementById("pf-bar-title").textContent = u.name;
+      document.getElementById("pf-avatar").src = u.avatar;
+      document.getElementById("pf-name").textContent = u.name;
+      document.getElementById("pf-handle").textContent = u.handle;
+      document.getElementById("pf-following").textContent = state.following.length;
+      document.getElementById("pf-followers").textContent = u.followers + (isFollow ? 1 : 0);
+      document.getElementById("pf-likes").textContent = totalLikes;
+
+      const actions = document.getElementById("pf-actions");
+      if (u.id === "me") {
+        actions.innerHTML = `<label class="btn sec" style="cursor:pointer;">تغيير الصورة<input id="pf-ava-input" type="file" accept="image/*" hidden /></label>`;
+        document.getElementById("pf-ava-input").onchange = (e) => {
+          const f = e.target.files?.[0];
+          if (!f) return;
+          const r = new FileReader();
+          r.onload = () => { USERS.me.avatar = String(r.result); renderProfile(); renderFeed(); };
+          r.readAsDataURL(f);
+        };
+      } else {
+        actions.innerHTML = `<button class="btn" onclick="toggleFollow('${u.id}')">${isFollow ? "متابَع ✓" : "متابعة"}</button>`;
+      }
+
+      document.getElementById("pf-grid").innerHTML = mine.map(p => `
+        <div class="tile" onclick="switchTab('home')">
+          <video src="${p.src}" muted playsinline></video>
+          ${u.id === "me" ? `<button class="tile-del" onclick="event.stopPropagation();deletePost('${p.id}')">حذف</button>` : ""}
+        </div>
+      `).join("");
+    }
+
+    function renderFriends() {
+      const box = document.getElementById("friends-list");
+      const others = Object.values(USERS).filter(u => u.id !== "me");
+      box.innerHTML = others.map(u => {
+        const isFollow = state.following.includes(u.id);
+        return `
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;">
+            <div style="display:flex;align-items:center;gap:10px;cursor:pointer;" onclick="openUserProfile('${u.id}', false)">
+              <img src="${u.avatar}" style="width:46px;height:46px;border-radius:50%;object-fit:cover;" />
+              <div><strong>${esc(u.name)}</strong><div style="color:var(--muted);font-size:12px;">${u.handle}</div></div>
+            </div>
+            <button class="btn ${isFollow ? "sec" : ""}" onclick="toggleFollow('${u.id}')">${isFollow ? "متابَع" : "متابعة"}</button>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderInbox() {
+      document.getElementById("msg-list").innerHTML = state.messages
+        .map(m => `<div style="background:var(--surface-2);padding:10px 12px;border-radius:10px;">${esc(m)}</div>`).join("");
+    }
 
     document.getElementById("msg-form").onsubmit = (e) => {
       e.preventDefault();
@@ -388,41 +649,30 @@
       if (!val) return;
       state.messages.push(val);
       inp.value = "";
-      save();
+      saveState();
       renderInbox();
-    };
-
-    document.getElementById("pf-file").onchange = (e) => {
-      const f = e.target.files?.[0];
-      if (!f) return;
-      const reader = new FileReader();
-      reader.onload = () => {
-        state.avatar = String(reader.result || DEFAULT_AVATAR);
-        save();
-        renderAll();
-      };
-      reader.readAsDataURL(f);
     };
 
     document.getElementById("up-btn").onclick = () => {
       const title = document.getElementById("up-title").value.trim() || "مقطع جديد";
       const file = document.getElementById("up-file").files?.[0];
-      if (!file) { alert("اختر فيديو أولاً"); return; }
-      const url = URL.createObjectURL(file);
+      if (!file) { alert("اختر فيديو"); return; }
       state.posts.unshift({
-        id: "vid-" + Date.now(),
+        id: "p-" + Date.now(),
+        userId: "me",
         title,
-        src: url,
-        likes: 0,
-        comments: []
+        src: URL.createObjectURL(file),
+        likes: 0, liked: false, saved: false, comments: []
       });
-      save();
+      saveState();
       document.getElementById("up-title").value = "";
       document.getElementById("up-file").value = "";
       switchTab("home");
+      renderFeed();
     };
 
-    renderAll();
+    renderFeed();
+    renderProfile();
   </script>
 </body>
 </html>
