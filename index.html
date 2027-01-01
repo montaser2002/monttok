@@ -238,5 +238,33 @@ async function saveProf(){if(!user)return openAuth();let avatar_url;const f=docu
     }, {passive:true});
   });
 </script>
+<style>
+  /* إخفاء الشريط الأزرق العلوي النشاز */
+  header, .topbar, .navbar, .app-header, [class*="header"]:not(.mt-sheet-header):not(.mt-modal-head) {
+    display: none !important;
+  }
+
+  /* إصلاح ألوان الإعدادات لتبقى داكنة وواضحة */
+  [class*="settings"], [id*="settings"], .mt-modal-card, .mt-sheet {
+    background: #141418 !important;
+    color: #ffffff !important;
+  }
+  [class*="settings"] *, [id*="settings"] * {
+    color: #ffffff !important;
+  }
+
+  /* إصلاح نافذة التعليقات حتى لا يغطيها الشريط السفلي */
+  #mt-comments-sheet, #mt-share-sheet {
+    bottom: 60px !important;
+    height: calc(72vh - 60px) !important;
+    z-index: 9999 !important;
+  }
+  .mt-comment-input {
+    position: sticky;
+    bottom: 0;
+    background: #0e0e12 !important;
+    z-index: 10000 !important;
+  }
+</style>
 
 </body></html>
