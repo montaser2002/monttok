@@ -1,385 +1,428 @@
-<!DOCTYPE html><html lang="ar" dir="rtl"><head><link rel="manifest" href="./manifest.json"><meta name="theme-color" content="#000000">
-<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"/><title>MontTok</title><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><style>:root{--bg:#000;--fg:#fff;--card:#12141a;--line:#ffffff1c;--sheet:#fff;--sheetFg:#111;--sheetLine:#00000014}body.dark-sheet{--sheet:#141720;--sheetFg:#f8fafc;--sheetLine:#ffffff18}*{box-sizing:border-box;font-family:system-ui,-apple-system,sans-serif;-webkit-tap-highlight-color:transparent}html,body{margin:0;height:100%;background:var(--bg);color:var(--fg);overflow:hidden}.feed{height:calc(100dvh - 58px);overflow-y:scroll;scroll-snap-type:y mandatory;scrollbar-width:none}.feed::-webkit-scrollbar{display:none}.reel{position:relative;height:calc(100dvh - 58px);scroll-snap-align:start;background:#000;display:flex;align-items:center;justify-content:center;overflow:hidden}.reel video{width:100%;height:100%;object-fit:cover}.top-tabs{position:fixed;top:0;left:0;right:0;z-index:40;padding:12px 14px;display:flex;align-items:center;justify-content:space-between;background:linear-gradient(180deg,#000b,#0000)}.top-tabs .center{display:flex;gap:16px;font-weight:800;font-size:16px}.top-tabs .center span{opacity:.65;cursor:pointer;padding-bottom:4px}.top-tabs .center span.on{opacity:1;border-bottom:2px solid #fff}.rail{position:absolute;left:16px;bottom:24px;z-index:20;display:flex;flex-direction:column;gap:13px;align-items:center}.rail button{background:rgba(0,0,0,.38);border:1px solid #ffffff26;width:44px;height:44px;border-radius:50%;color:#fff;font-size:19px;cursor:pointer;display:grid;place-items:center;backdrop-filter:blur(6px)}.rail small{display:block;font-size:10.5px;font-weight:700;text-align:center;line-height:1}.meta{position:absolute;right:14px;left:78px;bottom:24px;z-index:20;text-shadow:0 2px 8px #000}.prof-page{height:calc(100dvh - 58px);overflow-y:auto;background:#fff;color:#111;padding-bottom:24px}.prof-top{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;font-size:20px}.prof-top .l{display:flex;gap:16px;align-items:center}.prof-head{padding:4px 16px 10px}.prof-row{display:flex;align-items:center;gap:18px}.av-wrap{position:relative;width:82px;height:82px;flex-shrink:0}.av-img{width:82px;height:82px;border-radius:50%;object-fit:cover;background:#e5e7eb;display:grid;place-items:center;font-size:28px;font-weight:800;color:#111;border:1px solid #e5e7eb}.av-plus{position:absolute;bottom:0;left:0;width:24px;height:24px;border-radius:50%;background:#22d3ee;color:#fff;border:2px solid #fff;display:grid;place-items:center;font-weight:900;font-size:16px;cursor:pointer}.p-name{font-size:18px;font-weight:900;display:flex;align-items:center;gap:6px;flex-wrap:wrap}.badge-pill{background:#fe2c55;color:#fff;font-size:11px;padding:1px 6px;border-radius:999px;font-weight:800}.p-handle{font-size:12.5px;color:#52525b;margin-top:2px}.stats{display:flex;gap:22px;margin-top:10px}.stat b{display:block;font-size:15px;color:#111}.stat span{font-size:11.5px;color:#71717a}.bio-txt{font-size:13px;color:#18181b;margin-top:10px;line-height:1.45}.studio-chip{display:inline-flex;align-items:center;gap:6px;margin-top:8px;padding:5px 11px;border-radius:999px;background:#f4f4f5;font-size:12px;font-weight:700;color:#111;cursor:pointer}.p-tabs{display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid #ececef;border-bottom:1px solid #ececef;margin-top:12px}.p-tabs button{background:0;border:0;color:#71717a;padding:11px 0;font-size:17px;cursor:pointer;position:relative}.p-tabs button.on{color:#111}.p-tabs button.on::after{content:"";position:absolute;bottom:0;left:22%;right:22%;height:2px;background:#111}.sub-bar{display:flex;align-items:center;justify-content:space-between;padding:9px 14px;font-size:12.5px;color:#3f3f46;border-bottom:1px solid #f4f4f5}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:#fff}.tile{position:relative;aspect-ratio:3/4;background:#18181b;overflow:hidden}.tile video{width:100%;height:100%;object-fit:cover}.pin-tag{position:absolute;top:6px;right:6px;background:#fe2c55;color:#fff;font-size:10px;font-weight:800;padding:2px 6px;border-radius:4px}.views-tag{position:absolute;bottom:5px;right:6px;color:#fff;font-size:11px;font-weight:700;text-shadow:0 1px 4px #000}.del-tag{position:absolute;bottom:5px;left:5px;background:#0009;color:#fff;border:0;border-radius:6px;padding:2px 6px;font-size:11px;cursor:pointer}.edit-box{margin:12px 14px;padding:12px;border:1px solid #e4e4e7;border-radius:14px;background:#fafafa}.edit-box input{width:100%;margin-top:7px;padding:9px 11px;border-radius:10px;border:1px solid #d4d4d8;background:#fff;color:#111}.edit-box .save-btn{width:100%;margin-top:10px;padding:10px;border:0;border-radius:10px;background:#fe2c55;color:#fff;font-weight:800;cursor:pointer}.page-up{height:calc(100dvh - 58px);overflow-y:auto;padding:16px 14px 28px;max-width:600px;margin:auto}.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px}input,button{border-radius:12px;border:1px solid var(--line);background:#1b1f2a;color:#fff;padding:10px 12px}.page-up input{width:100%;margin-top:8px}.p{background:#fe2c55;color:#fff;border:0;font-weight:800;cursor:pointer}.nav{position:fixed;bottom:0;left:0;right:0;height:58px;z-index:50;background:#000;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(3,1fr);align-items:center}.nav button{background:0;border:0;color:#9ca3af;font-weight:700;font-size:12px;cursor:pointer}.nav button.on{color:#fff}.plus{background:#fff!important;color:#000!important;border-radius:10px!important;width:44px;height:30px;margin:auto;font-size:18px!important;line-height:1}.overlay{position:fixed;inset:0;z-index:90;background:#0009;display:flex}.drawer-bg{justify-content:flex-start}.center-bg{justify-content:center;align-items:center;padding:14px;z-index:110}.bottom-bg{justify-content:center;align-items:flex-end;z-index:80}.drawer{width:84%;max-width:360px;height:100%;background:var(--sheet);color:var(--sheet-fg);overflow-y:auto;padding:14px 0}.sec-title{padding:14px 18px 6px;font-size:12px;font-weight:700;opacity:.6}.menu-item{display:flex;align-items:center;justify-content:space-between;padding:13px 18px;border-bottom:1px solid var(--sheet-line);cursor:pointer;font-size:14.5px;font-weight:600}.menu-item .l{display:flex;align-items:center;gap:12px}.sw{width:42px;height:24px;border-radius:999px;background:#cbd5e1;position:relative;transition:.2s;flex-shrink:0}.sw::after{content:"";position:absolute;top:3px;right:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:.2s}.sw.on{background:#fe2c55}.sw.on::after{transform:translateX(-18px)}.row{display:flex;gap:8px;align-items:center;justify-content:space-between}.hidden{display:none!important}.toast{position:fixed;top:64px;left:50%;transform:translateX(-50%);background:#18181b;color:#fff;padding:9px 16px;border-radius:999px;font-size:12.5px;z-index:140;display:none}</style><link rel="manifest" href="./manifest.json"><meta name="theme-color" content="#000000">
-</head><body><section id="t-feed" class="feed"><div class="top-tabs"><button style="background:0;border:0;font-size:20px" onclick="toggleSearch()">🔍</button><div class="center"><span id="f-all" class="on" onclick="setFeedMode('all')">لك</span><span id="f-mine" onclick="setFeedMode('mine')">أتابعه</span></div><button style="background:0;border:0;font-weight:800;color:#fe2c55" onclick="openAuthOrMenu()">MontTok</button></div><div id="searchBar" class="hidden" style="position:fixed;top:54px;left:12px;right:12px;z-index:45"><input id="q" placeholder="بحث بوصف أو @حساب..." oninput="renderFeed()" style="background:#11141ce6;margin:0;width:100%"/></div><div id="reels"></div></section><section id="t-upload" class="page-up hidden"><div class="card"><h3 style="margin:0 0 6px">نشر فيديو</h3><input id="cap" placeholder="وصف..."/><input id="vf" type="file" accept="video/*"/><button class="p" style="width:100%;margin-top:12px" onclick="publish()">نشر</button></div></section><section id="t-profile" class="prof-page hidden"><div class="prof-top"><div class="l"><span style="cursor:pointer" onclick="openDrawer()">☰</span><span style="cursor:pointer" onclick="openAuth()">👤+</span><span style="cursor:pointer" onclick="tab('upload')">📅</span></div><span style="cursor:pointer" onclick="toggleEditBox()">✎</span></div><div class="prof-head"><div class="prof-row"><div class="av-wrap"><div id="pAv" class="av-img">م</div><label class="av-plus" for="af">+</label><input id="af" type="file" accept="image/*" class="hidden" onchange="saveProf()"/></div><div style="flex:1"><div class="p-name"><span id="pName">منتصر يونس</span><span class="badge-pill">9+</span><span>💎</span></div><div class="p-handle"><bdi dir="ltr" id="pHandle">@m2.ak5</bdi></div><div class="stats"><div class="stat"><b id="stF">0</b><span>أتابعه</span></div><div class="stat"><b id="stFol">0</b><span>متابعين</span></div><div class="stat"><b id="stL">0</b><span>تسجيلات الإعجاب</span></div></div></div></div><div class="bio-txt" id="pBio">Student of English and German</div><div class="studio-chip" onclick="openDrawer()">MontTok Studio 🎛</div></div><div id="editBox" class="edit-box hidden"><b style="font-size:13px">تعديل الملف الشخصي</b><input id="dn" placeholder="الاسم"/><input id="un" placeholder="المعرف بدون @"/><input id="bio" placeholder="نبذة"/><button class="save-btn" onclick="saveProf()">حفظ التعديلات</button></div><div class="p-tabs"><button id="pt-posts" class="on" onclick="setPTab('posts')">⋮</button><button id="pt-lock" onclick="setPTab('lock')">🔒</button><button id="pt-repost" onclick="setPTab('repost')">🔁</button><button id="pt-saved" onclick="setPTab('saved')">🔖</button><button id="pt-likes" onclick="setPTab('likes')">♡</button></div><div class="sub-bar"><span>⚙ إدارة قوائم التشغيل</span><span style="color:#fe2c55;font-weight:700">MontTok ♥</span></div><div id="profGrid" class="grid3"></div></section><div id="drawerBg" class="overlay drawer-bg hidden" onclick="if(event.target.id==='drawerBg')closeDrawer()"><div class="drawer"><div class="row" style="padding:4px 18px 10px"><b>الإعدادات والملف</b><button style="background:0;border:0;color:inherit;font-size:18px" onclick="closeDrawer()">✕</button></div><div class="sec-title">الأصول</div><div class="menu-item" onclick="openSub('saved')"><span class="l">🔖 المحفوظات</span><span>‹</span></div><div class="sec-title">الأدوات الشخصية</div><div class="menu-item" onclick="openSub('activity')"><span class="l">🕒 مركز الأنشطة</span><span>‹</span></div><div class="menu-item" onclick="toggleThemeSheet()"><span class="l">🎨 خلفية القوائم (فاتح/داكن)</span><span>‹</span></div><div class="sec-title">الإعدادات والخصوصية</div><div class="menu-item" onclick="toggleOpt('auto')"><span class="l">▶ تشغيل تلقائي</span><span id="sw-auto" class="sw"></span></div><div class="menu-item" onclick="toggleOpt('mute')"><span class="l">🔇 بدء مكتوم</span><span id="sw-mute" class="sw"></span></div><div class="menu-item" onclick="toggleOpt('save')"><span class="l">📶 توفير البيانات</span><span id="sw-save" class="sw"></span></div><div class="menu-item" onclick="clearCache()"><span class="l">🧹 مسح الكاش</span><span>‹</span></div><div class="menu-item" style="color:#ef4444" onclick="logout()"><span>🚪 تسجيل الخروج</span><span>‹</span></div><div id="subBox" style="padding:14px 18px"></div></div></div><div id="sheet" class="overlay bottom-bg hidden" onclick="if(event.target.id==='sheet')closeSheet()"><div class="card" style="width:100%;max-height:70dvh;display:flex;flex-direction:column;border-radius:20px 20px 0 0;margin:0"><div class="row"><b>التعليقات</b><button onclick="closeSheet()">✕</button></div><div id="cList" style="flex:1;overflow:auto;margin:8px 0"></div><div class="row"><input id="cInp" style="margin:0;flex:1" placeholder="تعليق..."/><button class="p" onclick="sendComment()">إرسال</button></div></div></div><div id="authMod" class="overlay center-bg hidden" onclick="if(event.target.id==='authMod')closeAuth()"><div class="card" style="width:100%;max-width:380px"><b>دخول / حساب جديد</b><input id="em" type="email" placeholder="البريد" style="width:100%;margin-top:8px"/><input id="pw" type="password" placeholder="كلمة المرور" style="width:100%;margin-top:8px"/><div class="row" style="margin-top:12px"><button class="p" style="flex:1" onclick="auth('in')">دخول</button><button style="flex:1" onclick="auth('up')">تسجيل</button><button onclick="closeAuth()">✕</button></div></div></div><nav class="nav"><button id="n-feed" class="on" onclick="tab('feed')">الصفحة الرئيسية</button><button id="n-upload" class="plus" onclick="tab('upload')">+</button><button id="n-profile" onclick="tab('profile')">الملف الشخصي</button></nav><div id="toast" class="toast"></div><script>
-const URL_='https://kbvwiamnhukmcowxeqwk.supabase.co',KEY_='sb_publishable_Iq5krcU0pBmafd5A_lmsNg_edn7ck8F';
-const sb=window.supabase?.createClient(URL_,KEY_,{auth:{persistSession:true,autoRefreshToken:true}});
-const toast=m=>{const e=document.getElementById('toast');e.textContent=m;e.style.display='block';clearTimeout(window._t);window._t=setTimeout(()=>e.style.display='none',2600)};
-window.onerror=(m,_,l)=>toast('خطأ '+l+': '+m);
-const sj=(k,f)=>{try{const v=JSON.parse(localStorage.getItem(k));return v===null?f:v}catch{return f}};
-let opt=sj('mt_opt',{auto:true,mute:true,save:false,darkSheet:false}),saved=new Set(sj('mt_saved',[])),user=null,posts=[],likes=[],comms=[],cid=null,mode='all',pTab='posts',obs=null;
-const applyTheme=()=>{document.body.classList.toggle('dark-sheet',!!opt.darkSheet);['auto','mute','save'].forEach(k=>{const el=document.getElementById('sw-'+k);if(el)el.classList.toggle('on',!!opt[k])})};
-const saveOpt=()=>{try{localStorage.setItem('mt_opt',JSON.stringify(opt))}catch{};applyTheme();renderFeed()};
-const toggleOpt=k=>{opt[k]=!opt[k];saveOpt();toast('تم التحديث')};
-const toggleThemeSheet=()=>{opt.darkSheet=!opt.darkSheet;saveOpt();toast(opt.darkSheet?'خلفية قوائم داكنة':'خلفية قوائم فاتحة')};
-const openDrawer=()=>{applyTheme();document.getElementById('drawerBg').classList.remove('hidden')};
-const closeDrawer=()=>document.getElementById('drawerBg').classList.add('hidden');
-const openAuth=()=>document.getElementById('authMod').classList.remove('hidden');
-const closeAuth=()=>document.getElementById('authMod').classList.add('hidden');
-const closeSheet=()=>{document.getElementById('sheet').classList.add('hidden');cid=null};
-const toggleSearch=()=>document.getElementById('searchBar').classList.toggle('hidden');
-const toggleEditBox=()=>document.getElementById('editBox').classList.toggle('hidden');
-const openAuthOrMenu=()=>user?openDrawer():openAuth();
-const setFeedMode=m=>{mode=m;document.getElementById('f-all').classList.toggle('on',m==='all');document.getElementById('f-mine').classList.toggle('on',m==='mine');renderFeed()};
-function tab(t){['feed','upload','profile'].forEach(x=>{document.getElementById('t-'+x).classList.toggle('hidden',x!==t);document.getElementById('n-'+x).classList.toggle('on',x===t)});if(t==='feed')loadFeed();if(t==='profile')loadProf()}
-function setPTab(k){pTab=k;['posts','lock','repost','saved','likes'].forEach(x=>document.getElementById('pt-'+x).classList.toggle('on',x===k));renderProfGrid()}
-function openSub(k){const box=document.getElementById('subBox');if(k==='saved'){const items=posts.filter(p=>saved.has(p.id));box.innerHTML='<b>المحفوظات ('+items.length+')</b>'+(items.length?'<div class="grid3" style="margin-top:8px">'+items.map(p=>`<div class="tile"><video src="${p.video_url||p.media_url||''}" muted playsinline preload="metadata"></video></div>`).join('')+'</div>':'<div style="opacity:.7;margin-top:6px">لا توجد مقاطع محفوظة.</div>')}else{box.innerHTML='<b>مركز الأنشطة</b><br><small>منشوراتك: '+posts.filter(p=>user&&p.user_id===user.id).length+' • إعجاباتك: '+likes.filter(l=>user&&l.user_id===user.id).length+'</small>'}}
-function clearCache(){try{localStorage.removeItem('mt_opt');localStorage.removeItem('mt_saved')}catch{};saved=new Set();opt={auto:true,mute:true,save:false,darkSheet:false};saveOpt();toast('تم مسح الكاش')}
-async function logout(){if(sb)await sb.auth.signOut();user=null;closeDrawer();loadFeed();toast('تم الخروج')}
-async function refreshAuth(){if(!sb)return;const{data:{session}}=await sb.auth.getSession();user=session?.user||null}
-async function auth(m){const e=document.getElementById('em').value.trim(),p=document.getElementById('pw').value;if(!e||!p)return toast('أدخل البيانات');const r=m==='in'?await sb.auth.signInWithPassword({email:e,password:p}):await sb.auth.signUp({email:e,password:p});if(r.error)return toast(r.error.message);closeAuth();await refreshAuth();loadFeed();toast('تم')}
-async function loadFeed(){if(!sb)return;const{data,error}=await sb.from('posts').select('id,caption,video_url,media_url,user_id,profiles(id,username,display_name,avatar_url)').order('created_at',{ascending:false});if(error)return toast(error.message);posts=data||[];likes=(await sb.from('likes').select('post_id,user_id')).data||[];comms=(await sb.from('comments').select('post_id')).data||[];renderFeed()}
-function renderFeed(){const q=(document.getElementById('q')?.value||'').toLowerCase(),lc={},my=new Set(),cc={};likes.forEach(l=>{lc[l.post_id]=(lc[l.post_id]||0)+1;if(user&&l.user_id===user.id)my.add(l.post_id)});comms.forEach(c=>{cc[c.post_id]=(cc[c.post_id]||0)+1});const list=posts.filter(p=>{if(mode==='mine'&&(!user||p.user_id!==user.id))return false;const pr=Array.isArray(p.profiles)?p.profiles[0]:p.profiles;return!q||(p.caption||'').toLowerCase().includes(q)||(pr?.display_name||'').toLowerCase().includes(q)||(pr?.username||'').toLowerCase().includes(q)});document.getElementById('reels').innerHTML=list.map(p=>{const pr=Array.isArray(p.profiles)?p.profiles[0]:p.profiles,src=p.video_url||p.media_url||'',lk=my.has(p.id),sv=saved.has(p.id);return`<article class="reel">${src?`<video loop playsinline preload="${opt.save?'none':'metadata'}" ${opt.mute?'muted':''} src="${src}" onclick="this.paused?this.play():this.pause()"></video>`:''}<div class="rail"><button onclick="toggleMute()">${opt.mute?'🔇':'🔊'}</button><button style="${lk?'color:#fe2c55':''}" onclick="likePost('${p.id}',${lk})">♥<small>${lc[p.id]||0}</small></button><button onclick="openSheet('${p.id}')">💬<small>${cc[p.id]||0}</small></button><button style="${sv?'color:#facc15':''}" onclick="savePost('${p.id}')">🔖</button><button onclick="sharePost('${p.id}')">↪</button></div><div class="meta"><div style="font-weight:800">${pr?.display_name||pr?.username||'مستخدم'}</div><div style="opacity:.88"><bdi>${p.caption||''}</bdi></div></div></article>`}).join('')||'<div class="reel">لا توجد منشورات</div>';setupObs()}
-function setupObs(){if(obs)obs.disconnect();if(!('IntersectionObserver'in window))return;obs=new IntersectionObserver(es=>es.forEach(e=>{e.target.muted=opt.mute;if(e.isIntersecting&&e.intersectionRatio>=.65){if(opt.auto)e.target.play().catch(()=>{})}else e.target.pause()}),{threshold:[.65]});document.querySelectorAll('.reel video').forEach(v=>obs.observe(v))}
-const toggleMute=()=>{opt.mute=!opt.mute;saveOpt()};
-const savePost=id=>{saved.has(id)?saved.delete(id):saved.add(id);try{localStorage.setItem('mt_saved',JSON.stringify([...saved]))}catch{};renderFeed();toast('تم الحفظ')};
-const sharePost=id=>{const u=location.origin+location.pathname+'#post-'+id;navigator.share?navigator.share({url:u}).catch(()=>{}):navigator.clipboard?.writeText(u);toast('تم نسخ الرابط')};
-async function likePost(id,lk){if(!user)return openAuth();lk?await sb.from('likes').delete().eq('post_id',id).eq('user_id',user.id):await sb.from('likes').insert({post_id:id,user_id:user.id});loadFeed()}
-async function openSheet(id){cid=id;document.getElementById('sheet').classList.remove('hidden');const{data}=await sb.from('comments').select('body,profiles(display_name,username)').eq('post_id',id).order('created_at');document.getElementById('cList').innerHTML=(data||[]).map(c=>{const pr=Array.isArray(c.profiles)?c.profiles[0]:c.profiles;return`<div style="padding:7px 0;border-bottom:1px solid #fff1"><b>${pr?.display_name||pr?.username||'مستخدم'}:</b> ${c.body}</div>`}).join('')||'لا تعليقات'}
-async function sendComment(){if(!user)return openAuth();const inp=document.getElementById('cInp'),b=inp.value.trim();if(!b||!cid)return;const{error}=await sb.from('comments').insert({post_id:cid,user_id:user.id,body:b});if(error)return toast(error.message);inp.value='';openSheet(cid);loadFeed()}
-async function publish(){if(!user)return openAuth();const f=document.getElementById('vf').files[0];if(!f)return toast('اختر فيديو');const path=`${user.id}/${Date.now()}.${f.name.split('.').pop()||'mp4'}`;const up=await sb.storage.from('videos').upload(path,f);if(up.error)return toast(up.error.message);const url=sb.storage.from('videos').getPublicUrl(path).data.publicUrl;const{error}=await sb.from('posts').insert({user_id:user.id,caption:document.getElementById('cap').value.trim(),video_url:url,media_url:url});if(error)return toast(error.message);document.getElementById('cap').value='';document.getElementById('vf').value='';tab('feed');toast('تم النشر')}
-async function loadProf(){if(!user)return openAuth();applyTheme();const{data:pr}=await sb.from('profiles').select('*').eq('id',user.id).single();if(pr){document.getElementById('dn').value=pr.display_name||'';document.getElementById('un').value=pr.username||'';document.getElementById('bio').value=pr.bio||'';document.getElementById('pName').textContent=pr.display_name||'منتصر يونس';document.getElementById('pHandle').textContent='@'+(pr.username||'m2.ak5');document.getElementById('pBio').textContent=pr.bio||'Student of English and German';document.getElementById('pAv').innerHTML=pr.avatar_url?`<img src="${pr.avatar_url}" style="width:100%;height:100%;border-radius:50%;object-fit:cover"/>`:(pr.display_name||'م')[0]}const mine=posts.filter(p=>p.user_id===user.id);document.getElementById('stF').textContent=mine.length;document.getElementById('stL').textContent=likes.filter(l=>mine.some(m=>m.id===l.post_id)).length;renderProfGrid()}
-function renderProfGrid(){const mine=posts.filter(p=>user&&p.user_id===user.id);let list=mine;if(pTab==='saved')list=posts.filter(p=>saved.has(p.id));if(pTab==='likes'){const myL=new Set(likes.filter(l=>user&&l.user_id===user.id).map(l=>l.post_id));list=posts.filter(p=>myL.has(p.id))}document.getElementById('profGrid').innerHTML=list.map((m,i)=>`<div class="tile"><video src="${m.video_url||m.media_url||''}" muted playsinline preload="metadata"></video>${pTab==='posts'&&i<3?'<span class="pin-tag">مثبت</span>':''}<span class="views-tag">▷ ${likes.filter(l=>l.post_id===m.id).length*120+55}</span>${user&&m.user_id===user.id?`<button class="del-tag" onclick="delPost('${m.id}')">🗑</button>`:''}</div>`).join('')||'<div style="grid-column:1/-1;padding:24px;text-align:center;color:#71717a">لا توجد مقاطع هنا</div>'}
-async function delPost(id){if(!confirm('حذف؟'))return;await sb.from('posts').delete().eq('id',id).eq('user_id',user.id);await loadFeed();loadProf()}
-async function saveProf(){if(!user)return openAuth();let avatar_url;const f=document.getElementById('af').files[0];if(f){const path=`${user.id}/av_${Date.now()}.${f.name.split('.').pop()||'jpg'}`;const up=await sb.storage.from('videos').upload(path,f,{upsert:true});if(up.error)return toast(up.error.message);avatar_url=sb.storage.from('videos').getPublicUrl(path).data.publicUrl}const pl={display_name:document.getElementById('dn').value.trim(),username:document.getElementById('un').value.trim(),bio:document.getElementById('bio').value.trim()};if(avatar_url)pl.avatar_url=avatar_url;const{error}=await sb.from('profiles').update(pl).eq('id',user.id);if(error)return toast(error.message);toast('تم الحفظ');await loadFeed();loadProf()}
-(async()=>{applyTheme();await refreshAuth();await loadFeed()})()
-</script><script>if('serviceWorker' in navigator){window.addEventListener('load',()=>{navigator.serviceWorker.register('./sw.js').catch(()=>{});});}</script>
-  <script type="module">
-  import { watchAuth } from "./firebase-monttok.js";
-  watchAuth((u) => {
-    if (typeof toast === "function") {
-      toast(u ? "Firebase متصل: " + u.email : "Firebase جاهز (غير مسجل)");
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>MontTok</title>
+  <style>
+    :root {
+      --bg: #0b0b0e;
+      --panel: #14141a;
+      --panel-2: #1d1d26;
+      --border: #2b2b38;
+      --text: #ffffff;
+      --muted: #a1a1b2;
+      --accent: #fe2c55;
+      --nav-h: 64px;
     }
-  });
-</script>
-<script type="module">
-  import { registerUser, loginUser, logoutUser } from "./firebase-monttok.js";
-
-  window.fbLogout = async () => {
-    try {
-      await logoutUser();
-      if (typeof toast === "function") toast("تم تسجيل الخروج");
-    } catch (e) {
-      if (typeof toast === "function") toast("خطأ بالخروج: " + (e.message || e));
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      margin: 0; padding: 0; width: 100%; height: 100%;
+      background: var(--bg); color: var(--text);
+      font-family: system-ui, -apple-system, sans-serif;
+      overflow: hidden;
     }
-  };
+    .view {
+      display: none;
+      position: fixed;
+      inset: 0 0 var(--nav-h) 0;
+      overflow-y: auto;
+      background: var(--bg);
+    }
+    .view.active { display: block; }
 
-  function hookAuthModal() {
-    const emailInput = document.querySelector('input[placeholder*="البريد"], input[type="email"]');
-    const passInput = document.querySelector('input[placeholder*="كلمة المرور"], input[type="password"]');
-    const buttons = Array.from(document.querySelectorAll("button"));
-    const loginBtn = buttons.find((b) => b.textContent.trim() === "دخول");
-    const regBtn = buttons.find((b) => b.textContent.trim() === "تسجيل");
+    /* Feed */
+    #view-home.active {
+      display: flex;
+      flex-direction: column;
+      overflow-y: scroll;
+      scroll-snap-type: y mandatory;
+    }
+    .post {
+      position: relative;
+      width: 100%;
+      min-height: 100%;
+      scroll-snap-align: start;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #000;
+    }
+    .post video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .post-meta {
+      position: absolute;
+      right: 14px;
+      bottom: 24px;
+      left: 78px;
+      text-shadow: 0 2px 10px rgba(0,0,0,.85);
+    }
+    .author-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+    .author-row img {
+      width: 42px; height: 42px; border-radius: 50%;
+      object-fit: cover; border: 2px solid #fff; background: var(--panel-2);
+    }
+    .actions {
+      position: absolute;
+      left: 12px;
+      bottom: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      align-items: center;
+    }
+    .act-btn {
+      background: rgba(20,20,26,.78);
+      color: #fff;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 8px 12px;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .act-btn.danger { background: rgba(254,44,85,.22); border-color: var(--accent); }
 
-    if (loginBtn && !loginBtn.dataset.fbBound) {
-      loginBtn.dataset.fbBound = "1";
-      loginBtn.addEventListener("click", async (ev) => {
-        ev.preventDefault();
-        ev.stopPropagation();
-        const email = emailInput?.value?.trim() || "";
-        const pass = passInput?.value || "";
-        if (!email || !pass) return toast?.("اكتب البريد وكلمة المرور");
-        try {
-          await loginUser(email, pass);
-          if (typeof closeAuth === "function") closeAuth();
-          toast?.("تم تسجيل الدخول");
-        } catch (e) {
-          toast?.("فشل الدخول: " + (e.message || e));
-        }
-      }, true);
+    /* Profile & Inbox */
+    .page { padding: 18px 16px 32px; }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+    .profile-head { display: flex; align-items: center; gap: 12px; }
+    .profile-head img {
+      width: 64px; height: 64px; border-radius: 50%; object-fit: cover;
+      border: 2px solid var(--accent); background: var(--panel-2);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .grid-item {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      padding: 8px;
+    }
+    .grid-item video { width: 100%; height: 150px; object-fit: cover; border-radius: 10px; background: #000; }
+    .btn {
+      background: var(--accent); color: #fff; border: 0;
+      border-radius: 10px; padding: 9px 12px; font-weight: 700; cursor: pointer;
+    }
+    .btn.sec { background: var(--panel-2); border: 1px solid var(--border); }
+    .btn.sm { padding: 6px 10px; font-size: 12px; margin-top: 8px; width: 100%; }
+
+    /* Comments sheet */
+    #comments-modal {
+      display: none;
+      position: fixed;
+      left: 0; right: 0; bottom: var(--nav-h);
+      max-height: 62vh;
+      background: var(--panel);
+      border-top: 1px solid var(--border);
+      border-radius: 18px 18px 0 0;
+      z-index: 50;
+      flex-direction: column;
+    }
+    #comments-modal.open { display: flex; }
+    .cmt-head {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 12px 16px; border-bottom: 1px solid var(--border);
+    }
+    #cmt-list {
+      padding: 12px 16px; overflow-y: auto; flex: 1;
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    .cmt-item { background: var(--panel-2); padding: 9px 12px; border-radius: 12px; font-size: 14px; }
+    #cmt-form {
+      display: flex; gap: 8px; padding: 10px 12px;
+      border-top: 1px solid var(--border); background: #0f0f14;
+    }
+    #cmt-input {
+      flex: 1; min-width: 0; background: var(--panel-2); color: #fff;
+      border: 1px solid var(--border); border-radius: 999px; padding: 10px 14px;
     }
 
-    if (regBtn && !regBtn.dataset.fbBound) {
-      regBtn.dataset.fbBound = "1";
-      regBtn.addEventListener("click", async (ev) => {
-        ev.preventDefault();
-        ev.stopPropagation();
-        const email = emailInput?.value?.trim() || "";
-        const pass = passInput?.value || "";
-        if (!email || !pass) return toast?.("اكتب البريد وكلمة المرور");
-        try {
-          await registerUser(email, pass);
-          if (typeof closeAuth === "function") closeAuth();
-          toast?.("تم إنشاء الحساب");
-        } catch (e) {
-          toast?.("فشل التسجيل: " + (e.message || e));
-        }
-      }, true);
+    /* Bottom nav */
+    nav {
+      position: fixed; left: 0; right: 0; bottom: 0; height: var(--nav-h);
+      background: #0d0d12; border-top: 1px solid var(--border);
+      display: grid; grid-template-columns: repeat(4, 1fr); z-index: 40;
     }
-  }
+    nav button {
+      background: none; border: 0; color: var(--muted);
+      font-size: 13px; font-weight: 600; cursor: pointer;
+    }
+    nav button.active { color: #fff; }
+  </style>
+</head>
+<body>
 
-  const obs = new MutationObserver(hookAuthModal);
-  obs.observe(document.body, { childList: true, subtree: true });
-  hookAuthModal();
-</script>
-<!-- شريط التنقل السفلي بأسلوب تيك توك -->
-<nav id="mt-bottom-nav" class="mt-bottom-nav" dir="rtl">
-  <button data-tab="home" class="active"><span>🏠</span><small>الرئيسية</small></button>
-  <button data-tab="friends"><span>👥</span><small>الأصدقاء</small></button>
-  <button data-tab="create" class="mt-plus"><span>+</span></button>
-  <button data-tab="inbox"><span>📥</span><small>الوارد</small></button>
-  <button data-tab="profile"><span>👤</span><small>الملف</small></button>
-</nav>
+  <section id="view-home" class="view active"></section>
 
-<!-- نافذة التعليقات السفلية -->
-<div id="mt-comments-sheet" class="mt-sheet hidden" dir="rtl">
-  <div class="mt-sheet-header">
-    <button onclick="mtCloseSheets()">✕</button>
-    <strong id="mt-comments-count">0 تعليق</strong>
-    <span></span>
-  </div>
-  <div id="mt-comments-list" class="mt-sheet-body"></div>
-  <div class="mt-comment-input">
-    <button type="button" onclick="mtInsertAt()">@</button>
-    <input id="mt-comment-text" type="text" placeholder="إضافة تعليق..." />
-    <button type="button" onclick="mtSendComment()">إرسال</button>
-  </div>
-</div>
-
-<!-- نافذة الإرسال والمشاركة السفلية -->
-<div id="mt-share-sheet" class="mt-sheet hidden" dir="rtl">
-  <div class="mt-sheet-header">
-    <button onclick="mtCloseSheets()">✕</button>
-    <strong>إرسال إلى</strong>
-    <span></span>
-  </div>
-  <div class="mt-share-grid">
-    <button onclick="mtCopyLink()">🔗<small>نسخ الرابط</small></button>
-    <button onclick="mtRepost()">🔁<small>إعادة النشر</small></button>
-    <button onclick="mtDownload()">⬇️<small>تنزيل</small></button>
-    <button onclick="mtNotInterested()">💔<small>غير مهتم</small></button>
-    <button onclick="mtReport()">⚠️<small>إبلاغ</small></button>
-  </div>
-</div>
-
-<!-- لوحة الإعدادات -->
-<div id="mt-settings-modal" class="mt-modal hidden" dir="rtl">
-  <div class="mt-modal-card">
-    <div class="mt-modal-head">
-      <strong>الإعدادات</strong>
-      <button onclick="mtToggleSettings(false)">✕</button>
+  <section id="view-upload" class="view">
+    <div class="page">
+      <div class="card">
+        <h3>نشر مقطع جديد</h3>
+        <input id="up-title" type="text" placeholder="وصف المقطع" style="width:100%;padding:10px;border-radius:10px;border:1px solid var(--border);background:var(--panel-2);color:#fff;margin-bottom:10px;" />
+        <input id="up-file" type="file" accept="video/*" style="width:100%;margin-bottom:12px;" />
+        <button id="up-btn" class="btn" style="width:100%;">نشر الآن</button>
+      </div>
     </div>
-    <div class="mt-settings-list">
-      <button onclick="mtToast('إدارة الحساب وFirebase Auth')">الحساب والأمان</button>
-      <button onclick="mtToast('إعدادات الخصوصية والتعليقات')">الخصوصية</button>
-      <button onclick="mtToast('تفعيل زر حذف الفيديو من ملفك')">إدارة وحذف الفيديوهات</button>
-      <button onclick="mtToast('تم مسح الكاش المؤقت')">مسح ذاكرة التخزين المؤقت</button>
+  </section>
+
+  <section id="view-inbox" class="view">
+    <div class="page">
+      <div class="card">
+        <h3>الرسائل والوارد</h3>
+        <div id="msg-list" style="display:flex;flex-direction:column;gap:8px;margin-bottom:12px;"></div>
+        <form id="msg-form" style="display:flex;gap:8px;">
+          <input id="msg-input" type="text" placeholder="اكتب رسالة..." required style="flex:1;padding:10px;border-radius:10px;border:1px solid var(--border);background:var(--panel-2);color:#fff;" />
+          <button class="btn" type="submit">إرسال</button>
+        </form>
+      </div>
     </div>
+  </section>
+
+  <section id="view-profile" class="view">
+    <div class="page">
+      <div class="card profile-head">
+        <img id="pf-avatar" alt="صورة الناشر" />
+        <div>
+          <strong id="pf-name">أبا سرحان</strong>
+          <div style="color:var(--muted);font-size:13px;">@monttok</div>
+        </div>
+      </div>
+      <div class="card">
+        <label style="display:block;margin-bottom:8px;font-size:14px;">تغيير صورة الملف الشخصي</label>
+        <input id="pf-file" type="file" accept="image/*" />
+      </div>
+      <h3>مقاطعي (<span id="pf-count">0</span>)</h3>
+      <div id="pf-grid" class="grid"></div>
+    </div>
+  </section>
+
+  <div id="comments-modal">
+    <div class="cmt-head">
+      <strong>التعليقات</strong>
+      <button id="cmt-close" class="btn sec" style="padding:4px 10px;">✕</button>
+    </div>
+    <div id="cmt-list"></div>
+    <form id="cmt-form">
+      <input id="cmt-input" type="text" placeholder="اكتب تعليقك..." required />
+      <button class="btn" type="submit">إرسال</button>
+    </form>
   </div>
-</div>
 
-<style>
-  .mt-bottom-nav{position:fixed;bottom:0;left:0;right:0;height:60px;background:#0b0b0d;border-top:1px solid #222;display:flex;justify-content:space-around;align-items:center;z-index:90}
-  .mt-bottom-nav button{background:none;border:none;color:#aaa;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;cursor:pointer}
-  .mt-bottom-nav button.active{color:#fff}
-  .mt-bottom-nav .mt-plus{width:44px;height:30px;border-radius:8px;background:#fff;color:#000;font-size:22px;font-weight:700;justify-content:center}
-  .mt-sheet{position:fixed;left:0;right:0;bottom:0;height:68vh;background:#141418;color:#fff;border-radius:18px 18px 0 0;z-index:120;display:flex;flex-direction:column;box-shadow:0 -8px 30px rgba(0,0,0,.6)}
-  .mt-sheet-header,.mt-modal-head{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-bottom:1px solid #26262e}
-  .mt-sheet-body{flex:1;overflow-y:auto;padding:12px 16px}
-  .mt-comment-input{display:flex;gap:8px;padding:10px 12px;border-top:1px solid #26262e;background:#0e0e12}
-  .mt-comment-input input{flex:1;background:#202028;border:none;color:#fff;padding:10px 12px;border-radius:20px}
-  .mt-share-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:16px}
-  .mt-share-grid button{background:#1f1f27;color:#fff;border:none;border-radius:12px;padding:14px 8px;display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer}
-  .mt-modal{position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:140;display:flex;align-items:center;justify-content:center;padding:16px}
-  .mt-modal-card{width:100%;max-width:420px;background:#15151b;color:#fff;border-radius:16px;overflow:hidden}
-  .mt-settings-list{display:flex;flex-direction:column}
-  .mt-settings-list button{background:none;border:none;border-bottom:1px solid #24242d;color:#fff;text-align:right;padding:14px 16px;cursor:pointer}
-  .hidden{display:none!important}
-</style>
+  <nav>
+    <button data-tab="home" class="active">الرئيسية</button>
+    <button data-tab="upload">نشر</button>
+    <button data-tab="inbox">الرسائل</button>
+    <button data-tab="profile">الملف</button>
+  </nav>
 
-<script>
-  const mtState = { comments: ["شنو هاي 🔥"] };
-  function mtToast(msg){ if (typeof toast === "function") toast(msg); else alert(msg); }
-  function mtCloseSheets(){
-    document.getElementById("mt-comments-sheet")?.classList.add("hidden");
-    document.getElementById("mt-share-sheet")?.classList.add("hidden");
-  }
-  function mtOpenComments(){ mtCloseSheets(); mtRenderComments(); document.getElementById("mt-comments-sheet")?.classList.remove("hidden"); }
-  function mtOpenShare(){ mtCloseSheets(); document.getElementById("mt-share-sheet")?.classList.remove("hidden"); }
-  function mtToggleSettings(show){ document.getElementById("mt-settings-modal")?.classList.toggle("hidden", !show); }
-  function mtRenderComments(){
-    const list = document.getElementById("mt-comments-list");
-    const count = document.getElementById("mt-comments-count");
-    if (!list || !count) return;
-    count.textContent = `${mtState.comments.length} تعليق`;
-    list.innerHTML = mtState.comments.map((c,i)=>`<div style="padding:8px 0;border-bottom:1px solid #222"><b>مستخدم ${i+1}</b><div>${c}</div></div>`).join("");
-  }
-  function mtInsertAt(){ const inp = document.getElementById("mt-comment-text"); if(inp){ inp.value += "@"; inp.focus(); } }
-  function mtSendComment(){
-    const inp = document.getElementById("mt-comment-text");
-    const val = inp?.value?.trim();
-    if(!val) return;
-    mtState.comments.unshift(val);
-    inp.value = "";
-    mtRenderComments();
-  }
-  function mtCopyLink(){ navigator.clipboard?.writeText(location.href); mtToast("تم نسخ الرابط"); }
-  function mtRepost(){ mtToast("تمت إعادة النشر"); }
-  function mtDownload(){ mtToast("التنزيل متاح حسب إعدادات صاحب الفيديو"); }
-  function mtNotInterested(){ mtCloseSheets(); mtToast("سنقلل من هذا النوع"); }
-  function mtReport(){ mtCloseSheets(); mtToast("تم استلام البلاغ"); }
+  <script>
+    const DEFAULT_AVATAR = "data:image/svg+xml;utf8," + encodeURIComponent(
+      '<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120"><rect width="120" height="120" fill="#252533"/><circle cx="60" cy="45" r="22" fill="#fe2c55"/><rect x="24" y="76" width="72" height="34" rx="17" fill="#fe2c55"/></svg>'
+    );
 
-  document.querySelectorAll("#mt-bottom-nav button[data-tab]").forEach(btn=>{
-    btn.addEventListener("click", ()=>{
-      const tab = btn.dataset.tab;
-      if(tab === "create") return mtToast("افتح نافذة رفع الفيديو");
-      document.querySelectorAll("#mt-bottom-nav button").forEach(b=>b.classList.remove("active"));
-      btn.classList.add("active");
-      mtToast("التبويب: " + tab);
-    });
-  });
-  
-
-  let mtStartY = 0;
-  document.querySelectorAll(".mt-sheet").forEach(sheet=>{
-    sheet.addEventListener("touchstart", e=>{ mtStartY = e.touches[0].clientY; }, {passive:true});
-    sheet.addEventListener("touchend", e=>{
-      if(e.changedTouches[0].clientY - mtStartY > 90) mtCloseSheets();
-    }, {passive:true});
-  });
-</script>
-<style>
-  /* إخفاء الشريط الأزرق العلوي النشاز */
-  header, .topbar, .navbar, .app-header, [class*="header"]:not(.mt-sheet-header):not(.mt-modal-head) {
-    display: none !important;
-  }
-
-  /* إصلاح ألوان الإعدادات لتبقى داكنة وواضحة */
-  [class*="settings"], [id*="settings"], .mt-modal-card, .mt-sheet {
-    background: #141418 !important;
-    color: #ffffff !important;
-  }
-  [class*="settings"] *, [id*="settings"] * {
-    color: #ffffff !important;
-  }
-
-  /* إصلاح نافذة التعليقات حتى لا يغطيها الشريط السفلي */
-  #mt-comments-sheet, #mt-share-sheet {
-    bottom: 60px !important;
-    height: calc(72vh - 60px) !important;
-    z-index: 9999 !important;
-  }
-  .mt-comment-input {
-    position: sticky;
-    bottom: 0;
-    background: #0e0e12 !important;
-    z-index: 10000 !important;
-  }
-</style>
-<script>
-  function mtForceFix() {
-    // 1) إخفاء أي شريط علوي أزرق (بغض النظر عن درجة الأزرق)
-    document.querySelectorAll('div, header, nav, section').forEach(el => {
-      if (el.id === 'mt-bottom-nav' || el.closest('#mt-comments-sheet, #mt-share-sheet, #mt-settings-modal')) return;
-      const r = el.getBoundingClientRect();
-      const cs = getComputedStyle(el);
-      const m = cs.backgroundColor.match(/rgba?\((\d+),\s*(\d+),\s*(\d+)/);
-      if (m) {
-        const [_, rC, gC, bC] = m.map(Number);
-        const isBlue = bC > 150 && bC > rC + 40 && rC < 120;
-        if (r.top <= 12 && r.height > 20 && r.height < 120 && isBlue) {
-          el.style.setProperty('display', 'none', 'important');
+    const STORE_KEY = "monttok_state_v1";
+    const defaultState = () => ({
+      avatar: DEFAULT_AVATAR,
+      posts: [
+        {
+          id: "demo-1",
+          title: "مقطع تجريبي — جرّب التعليق أو الحذف",
+          src: "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4",
+          likes: 1,
+          comments: ["أهلاً بك في MontTok"]
         }
-      }
+      ],
+      messages: ["مرحباً بك في صندوق الرسائل."]
     });
 
-    // 2) ضبط نافذة التعليقات القديمة أو الجديدة فوق الشريط السفلي
-    const sheets = document.querySelectorAll('#mt-comments-sheet, [class*="comment"][class*="sheet"], [class*="comments"], [id*="comment"]');
-    sheets.forEach(s => {
-      if (s.tagName === 'BUTTON') return;
-      const cs = getComputedStyle(s);
-      if (cs.position === 'fixed' || cs.position === 'sticky') {
-        s.style.setProperty('bottom', '64px', 'important');
-        s.style.setProperty('z-index', '99999', 'important');
-        s.style.setProperty('max-height', 'calc(75vh - 64px)', 'important');
-      }
-    });
+    let state = (() => {
+      try { return { ...defaultState(), ...JSON.parse(localStorage.getItem(STORE_KEY) || "{}") }; }
+      catch { return defaultState(); }
+    })();
 
-    // 3) إرجاع الإعدادات للون الداكن الواضح
-    document.querySelectorAll('[class*="settings"], [id*="settings"]').forEach(el => {
-      if (el.tagName === 'BUTTON' && el.closest('#mt-bottom-nav')) return;
-      const cs = getComputedStyle(el);
-      if (cs.backgroundColor === 'rgb(255, 255, 255)') {
-        el.style.setProperty('background', '#141418', 'important');
-        el.style.setProperty('color', '#ffffff', 'important');
-      }
-    });
-  }
+    let activePostId = null;
 
-  mtForceFix();
-  setTimeout(mtForceFix, 400);
-  setTimeout(mtForceFix, 1500);
-  new MutationObserver(mtForceFix).observe(document.documentElement, { childList: true, subtree: true });
-</script>
-<script>
-(function () {
-  document.getElementById("mt-fix-comments-box")?.remove();
-
-  const box = document.createElement("div");
-  box.id = "mt-fix-comments-box";
-  box.style.cssText =
-    "position:fixed;left:0;right:0;bottom:68px;max-height:60vh;background:#141418;color:#fff;" +
-    "border-radius:18px 18px 0 0;z-index:2147483647;display:none;flex-direction:column;" +
-    "box-shadow:0 -8px 30px rgba(0,0,0,.85);";
-
-  box.innerHTML =
-    '<div style="display:flex;align-items:center;justify-content:space-between;padding:12px 16px;border-bottom:1px solid #26262e;">' +
-      '<strong style="font-size:15px;">التعليقات</strong>' +
-      '<button id="mtFixCloseCmt" type="button" style="background:#26262e;color:#fff;border:0;border-radius:8px;padding:4px 12px;font-size:15px;">✕</button>' +
-    '</div>' +
-    '<div id="mtFixCmtList" style="padding:12px 16px;overflow-y:auto;min-height:90px;max-height:34vh;display:flex;flex-direction:column;gap:8px;"></div>' +
-    '<form id="mtFixCmtForm" style="display:flex;gap:8px;padding:10px 12px;border-top:1px solid #26262e;background:#0d0d11;">' +
-      '<input id="mtFixCmtInput" type="text" placeholder="اكتب تعليقك..." required ' +
-        'style="flex:1;min-width:0;background:#1f1f27;color:#fff;border:1px solid #3a3a47;border-radius:999px;padding:10px 14px;font-size:15px;" />' +
-      '<button type="submit" style="background:#fe2c55;color:#fff;border:0;border-radius:999px;padding:0 16px;font-weight:700;">إرسال</button>' +
-    '</form>';
-
-  document.body.appendChild(box);
-
-  const key = "mt_comments_v1";
-  const load = () => { try { return JSON.parse(localStorage.getItem(key) || "[]"); } catch { return []; } };
-  const save = (v) => { try { localStorage.setItem(key, JSON.stringify(v)); } catch {} };
-
-  function render() {
-    const list = document.getElementById("mtFixCmtList");
-    const items = load();
-    list.innerHTML = items.length
-      ? items.map(t => '<div style="background:#1e1e27;padding:9px 12px;border-radius:12px;font-size:14px;">' + t.replace(/</g,"&lt;") + '</div>').join("")
-      : '<div style="color:#9a9aa6;font-size:13px;text-align:center;padding:12px 0;">لا توجد تعليقات بعد</div>';
-    list.scrollTop = list.scrollHeight;
-  }
-
-  function openBox() {
-    render();
-    box.style.display = "flex";
-    setTimeout(() => document.getElementById("mtFixCmtInput")?.focus(), 100);
-  }
-
-  document.getElementById("mtFixCloseCmt").onclick = () => { box.style.display = "none"; };
-
-  document.getElementById("mtFixCmtForm").onsubmit = (e) => {
-    e.preventDefault();
-    const inp = document.getElementById("mtFixCmtInput");
-    const txt = inp.value.trim();
-    if (!txt) return;
-    const items = load();
-    items.push(txt);
-    save(items);
-    inp.value = "";
-    render();
-  };
-
-  document.addEventListener("click", (ev) => {
-    const el = ev.target.closest("button,a,[role='button'],[class*='comment'],[id*='comment']");
-    if (!el || box.contains(el)) return;
-    const info = (el.innerText || "") + " " + (el.className || "") + " " + (el.id || "") + " " + (el.getAttribute("aria-label") || "");
-    if (/comment|تعليق/i.test(info)) {
-      ev.preventDefault();
-      ev.stopPropagation();
-      openBox();
+    function save() {
+      try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch {}
     }
-  }, true);
-})();
-</script>
 
+    function switchTab(tab) {
+      document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+      document.querySelectorAll("nav button").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
+      document.getElementById("view-" + tab)?.classList.add("active");
+      document.getElementById("comments-modal").classList.remove("open");
+      renderAll();
+    }
 
-</body></html>
+    document.querySelectorAll("nav button").forEach(btn => {
+      btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+    });
+
+    function deletePost(id) {
+      state.posts = state.posts.filter(p => p.id !== id);
+      if (activePostId === id) {
+        activePostId = null;
+        document.getElementById("comments-modal").classList.remove("open");
+      }
+      save();
+      renderAll();
+    }
+
+    function openComments(id) {
+      activePostId = id;
+      renderComments();
+      document.getElementById("comments-modal").classList.add("open");
+      setTimeout(() => document.getElementById("cmt-input").focus(), 80);
+    }
+
+    function renderComments() {
+      const list = document.getElementById("cmt-list");
+      const post = state.posts.find(p => p.id === activePostId);
+      if (!post) { list.innerHTML = ""; return; }
+      list.innerHTML = post.comments.length
+        ? post.comments.map(c => `<div class="cmt-item">${escapeHtml(c)}</div>`).join("")
+        : '<div style="color:var(--muted);text-align:center;padding:12px;">لا توجد تعليقات بعد</div>';
+      list.scrollTop = list.scrollHeight;
+    }
+
+    function escapeHtml(s) {
+      return String(s).replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
+    }
+
+    function renderFeed() {
+      const home = document.getElementById("view-home");
+      if (!state.posts.length) {
+        home.innerHTML = '<div style="margin:auto;text-align:center;color:var(--muted);padding:24px;">لا توجد مقاطع حالياً. اضغط «نشر» لإضافة مقطع.</div>';
+        return;
+      }
+      home.innerHTML = state.posts.map(p => `
+        <article class="post">
+          <video src="${p.src}" playsinline loop muted autoplay controls></video>
+          <div class="post-meta">
+            <div class="author-row">
+              <img src="${state.avatar || DEFAULT_AVATAR}" alt="الناشر" />
+              <strong>أبا سرحان</strong>
+            </div>
+            <div>${escapeHtml(p.title || "")}</div>
+          </div>
+          <div class="actions">
+            <button class="act-btn" onclick="likePost('${p.id}')">♥ ${p.likes}</button>
+            <button class="act-btn" onclick="openComments('${p.id}')">💬 ${p.comments.length}</button>
+            <button class="act-btn danger" onclick="deletePost('${p.id}')">🗑 حذف</button>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    window.likePost = (id) => {
+      const p = state.posts.find(x => x.id === id);
+      if (!p) return;
+      p.likes += 1;
+      save();
+      renderFeed();
+    };
+
+    function renderProfile() {
+      document.getElementById("pf-avatar").src = state.avatar || DEFAULT_AVATAR;
+      document.getElementById("pf-count").textContent = state.posts.length;
+      const grid = document.getElementById("pf-grid");
+      grid.innerHTML = state.posts.map(p => `
+        <div class="grid-item">
+          <video src="${p.src}" muted playsinline></video>
+          <div style="font-size:12px;margin-top:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(p.title || "")}</div>
+          <button class="btn sec sm" onclick="deletePost('${p.id}')">حذف نهائي</button>
+        </div>
+      `).join("");
+    }
+
+    function renderInbox() {
+      const box = document.getElementById("msg-list");
+      box.innerHTML = state.messages.map(m => `<div class="cmt-item">${escapeHtml(m)}</div>`).join("");
+    }
+
+    function renderAll() {
+      renderFeed();
+      renderProfile();
+      renderInbox();
+      if (activePostId) renderComments();
+    }
+
+    document.getElementById("cmt-close").onclick = () => document.getElementById("comments-modal").classList.remove("open");
+
+    document.getElementById("cmt-form").onsubmit = (e) => {
+      e.preventDefault();
+      const inp = document.getElementById("cmt-input");
+      const val = inp.value.trim();
+      const post = state.posts.find(p => p.id === activePostId);
+      if (!val || !post) return;
+      post.comments.push(val);
+      inp.value = "";
+      save();
+      renderComments();
+      renderFeed();
+    };
+
+    document.getElementById("msg-form").onsubmit = (e) => {
+      e.preventDefault();
+      const inp = document.getElementById("msg-input");
+      const val = inp.value.trim();
+      if (!val) return;
+      state.messages.push(val);
+      inp.value = "";
+      save();
+      renderInbox();
+    };
+
+    document.getElementById("pf-file").onchange = (e) => {
+      const f = e.target.files?.[0];
+      if (!f) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        state.avatar = String(reader.result || DEFAULT_AVATAR);
+        save();
+        renderAll();
+      };
+      reader.readAsDataURL(f);
+    };
+
+    document.getElementById("up-btn").onclick = () => {
+      const title = document.getElementById("up-title").value.trim() || "مقطع جديد";
+      const file = document.getElementById("up-file").files?.[0];
+      if (!file) { alert("اختر فيديو أولاً"); return; }
+      const url = URL.createObjectURL(file);
+      state.posts.unshift({
+        id: "vid-" + Date.now(),
+        title,
+        src: url,
+        likes: 0,
+        comments: []
+      });
+      save();
+      document.getElementById("up-title").value = "";
+      document.getElementById("up-file").value = "";
+      switchTab("home");
+    };
+
+    renderAll();
+  </script>
+</body>
+</html>
