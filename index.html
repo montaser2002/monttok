@@ -385,7 +385,7 @@ async function saveProf(){if(!user)return openAuth();let avatar_url;const f=docu
     render();
   };
 
-  
+  // comment hook
   document.addEventListener("click", (ev) => {
     const btn = ev.target.closest('button, [role="button"], .comment-btn, [class*="comment"]');
     if (!btn || box.contains(btn)) return;
