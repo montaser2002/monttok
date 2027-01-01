@@ -2,427 +2,191 @@
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>MontTok</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MontTok Lite</title>
   <style>
-    :root {
-      --bg: #050508;
-      --surface: #111118;
-      --surface-2: #1b1b26;
-      --line: #2b2b3d;
-      --text: #ffffff;
-      --muted: #a3a3ba;
-      --accent: #fe2c55;
-      --cyan: #25f4ee;
-      --nav-h: 60px;
-    }
-    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-    html, body {
-      margin: 0; padding: 0; width: 100%; height: 100%;
-      background: var(--bg); color: var(--text);
-      font-family: system-ui, -apple-system, sans-serif;
-    }
-    #err-banner {
-      display: none; position: fixed; top: 58px; left: 10px; right: 10px; z-index: 999;
-      background: #2a0d14; border: 1px solid var(--accent); color: #ffd6de;
-      padding: 10px 12px; border-radius: 12px; font-size: 13px;
-    }
-    .view {
-      display: none; position: fixed; inset: 0 0 var(--nav-h) 0;
-      background: var(--bg); overflow-y: auto; -webkit-overflow-scrolling: touch;
-    }
-    .view.active { display: block; }
-
-    .top-bar {
-      position: fixed; top: 10px; left: 12px; right: 12px; z-index: 30;
-      display: flex; align-items: center; justify-content: space-between; pointer-events: none;
-    }
-    .glass-btn {
-      pointer-events: auto; width: 38px; height: 38px; border-radius: 50%;
-      background: rgba(15,15,22,.75); border: 1px solid rgba(255,255,255,.2);
-      color: #fff; font-size: 17px; cursor: pointer;
-    }
-    .tabs-pill {
-      pointer-events: auto; display: flex; gap: 16px;
-      background: rgba(15,15,22,.75); padding: 6px 14px; border-radius: 999px;
-      border: 1px solid rgba(255,255,255,.12);
-    }
-    .tabs-pill span { font-size: 14px; font-weight: 800; color: var(--muted); cursor: pointer; }
-    .tabs-pill span.active { color: #fff; }
-
-    .feed-list { padding: 58px 0 24px; display: flex; flex-direction: column; gap: 14px; }
-    .card-post {
-      position: relative; width: 100%; min-height: 72vh;
-      background: #0d0d14; border-top: 1px solid #191924; border-bottom: 1px solid #191924;
-      overflow: hidden;
-    }
-    .card-post video {
-      width: 100%; height: 72vh; object-fit: cover; display: block; background: #12121c;
-    }
-    .post-meta {
-      position: relative; padding: 12px 14px 16px;
-      background: linear-gradient(to top, #050508, #0d0d14);
-    }
-    .post-user { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
-    .post-user img { width: 42px; height: 42px; border-radius: 50%; object-fit: cover; border: 1px solid #fff; }
-    .actions-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
-
-    .page { padding: 14px 14px 32px; }
-    .topbar {
-      position: sticky; top: 0; z-index: 20; display: flex; align-items: center; justify-content: space-between;
-      padding: 12px 14px; background: #0a0a10; border-bottom: 1px solid var(--line);
-    }
-    .card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 14px; margin-bottom: 12px; }
-    .btn { background: var(--accent); color: #fff; border: 0; border-radius: 10px; padding: 8px 12px; font-weight: 800; cursor: pointer; font-size: 13px; }
-    .btn.sec { background: var(--surface-2); border: 1px solid var(--line); }
-    .field { width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface-2); color: #fff; margin: 6px 0 12px; }
-    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
-    .tile { aspect-ratio: 3/4; background: var(--surface-2); border-radius: 8px; overflow: hidden; }
-    .tile video { width: 100%; height: 100%; object-fit: cover; }
-
-    .backdrop { display: none; position: fixed; inset: 0; background: rgba(0,0,0,.65); z-index: 60; }
-    .backdrop.open { display: block; }
-    .sheet {
-      position: fixed; left: 0; right: 0; bottom: 0; max-height: 78vh;
-      background: var(--surface); border-radius: 18px 18px 0 0; z-index: 70;
-      transform: translateY(105%); transition: transform .2s ease; display: flex; flex-direction: column;
-    }
-    .sheet.open { transform: translateY(0); }
-    .sheet-head { display: flex; justify-content: space-between; align-items: center; padding: 12px 16px; border-bottom: 1px solid var(--line); font-weight: 800; }
-    .sheet-body { padding: 14px 16px 24px; overflow-y: auto; }
-
-    nav {
-      position: fixed; left: 0; right: 0; bottom: 0; height: var(--nav-h);
-      background: #09090f; border-top: 1px solid var(--line);
-      display: grid; grid-template-columns: repeat(5, 1fr); z-index: 40;
-    }
-    nav button { background: none; border: 0; color: var(--muted); font-size: 11px; font-weight: 700; cursor: pointer; }
-    nav button.active { color: #fff; }
+    :root { --bg:#050508; --card:#111118; --line:#262636; --acc:#fe2c55; --mut:#9e9eb2; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--bg); color:#fff; font-family:system-ui,sans-serif; padding-bottom:66px; }
+    header { position:sticky; top:0; z-index:10; display:flex; gap:8px; padding:10px; background:#09090f; border-bottom:1px solid var(--line); }
+    input, button { border-radius:10px; border:1px solid var(--line); background:#181822; color:#fff; padding:9px 12px; }
+    input { flex:1; min-width:0; }
+    button.acc { background:var(--acc); border:0; font-weight:700; cursor:pointer; }
+    .view { display:none; padding:12px; }
+    .view.active { display:block; }
+    .card { background:var(--card); border:1px solid var(--line); border-radius:14px; overflow:hidden; margin-bottom:12px; }
+    .card video { width:100%; max-height:62vh; object-fit:cover; display:block; background:#000; }
+    .body { padding:12px; display:flex; flex-direction:column; gap:8px; }
+    .row { display:flex; gap:8px; align-items:center; justify-content:space-between; flex-wrap:wrap; }
+    .mut { color:var(--mut); font-size:13px; }
+    .ltr { direction:ltr; unicode-bidi:isolate; }
+    nav { position:fixed; left:0; right:0; bottom:0; display:grid; grid-template-columns:repeat(3,1fr); background:#09090f; border-top:1px solid var(--line); }
+    nav button { border:0; border-radius:0; padding:12px 6px; font-weight:700; cursor:pointer; }
+    nav button.active { color:var(--acc); }
+    #err { display:none; margin:12px; padding:10px; border-radius:10px; background:#2a0d14; border:1px solid var(--acc); font-size:13px; }
   </style>
 </head>
 <body>
-  <div id="err-banner"></div>
+  <header>
+    <input id="q" placeholder="ابحث عن حساب أو مقطع..." />
+    <button id="mute-btn">🔇</button>
+  </header>
 
-  <div class="top-bar" id="top-bar">
-    <button class="glass-btn" id="btn-search">🔍</button>
-    <div class="tabs-pill" id="feed-tabs">
-      <span data-mode="following">أتابعه</span>
-      <span data-mode="foryou" class="active">لك</span>
-    </div>
-    <button class="glass-btn" id="btn-audio">🔇</button>
-  </div>
+  <div id="err"></div>
 
-  <section id="view-home" class="view active">
-    <div class="feed-list" id="feed-list"></div>
-  </section>
+  <section id="v-feed" class="view active"></section>
 
-  <section id="view-friends" class="view">
-    <div class="page">
-      <div class="card">
-        <h3>الأصدقاء والمتابَعون</h3>
-        <div id="friends-list"></div>
-      </div>
+  <section id="v-post" class="view">
+    <div class="card body">
+      <h3>نشر مقطع</h3>
+      <input id="up-title" placeholder="وصف المقطع أو هاشتاغ" />
+      <input id="up-file" type="file" accept="video/*" />
+      <button class="acc" id="up-btn">نشر الآن</button>
     </div>
   </section>
 
-  <section id="view-upload" class="view">
-    <div class="page">
-      <div class="card">
-        <h3>نشر مقطع جديد</h3>
-        <input id="up-title" class="field" placeholder="اكتب وصف المقطع..." />
-        <input id="up-file" type="file" accept="video/*" style="margin-bottom:12px;width:100%;" />
-        <button class="btn" id="up-btn" style="width:100%;">نشر الآن</button>
-      </div>
+  <section id="v-acc" class="view">
+    <div class="card body">
+      <h3>الحسابات</h3>
+      <div id="acc-list"></div>
+      <input id="acc-name" placeholder="اسم الحساب الجديد" />
+      <input id="acc-handle" class="ltr" placeholder="handle_name" />
+      <button class="acc" id="acc-add">إنشاء وتبديل</button>
+      <button id="reset-btn">إعادة ضبط البيانات</button>
     </div>
   </section>
-
-  <section id="view-inbox" class="view">
-    <div class="page">
-      <div class="card">
-        <h3>الوارد</h3>
-        <div id="msg-list" style="display:flex;flex-direction:column;gap:8px;margin-bottom:10px;"></div>
-        <form id="msg-form" style="display:flex;gap:8px;">
-          <input id="msg-input" class="field" style="margin:0;flex:1;" placeholder="اكتب رسالة..." required />
-          <button class="btn" type="submit">إرسال</button>
-        </form>
-      </div>
-    </div>
-  </section>
-
-  <section id="view-profile" class="view">
-    <div class="topbar">
-      <strong id="pf-title">الملف الشخصي</strong>
-      <button class="btn sec" id="btn-open-settings">الإعدادات</button>
-    </div>
-    <div class="page">
-      <div class="card" style="text-align:center;">
-        <img id="pf-ava" style="width:80px;height:80px;border-radius:50%;object-fit:cover;border:2px solid #fff;" />
-        <h3 id="pf-name" style="margin:8px 0 2px;"></h3>
-        <div id="pf-handle" style="color:var(--muted);font-size:13px;"></div>
-        <p id="pf-bio" style="color:#d5d5e6;font-size:13px;"></p>
-        <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;">
-          <button class="btn sec" id="btn-edit-pf">تعديل الحساب</button>
-          <button class="btn sec" id="btn-accounts">تبديل / إنشاء حساب</button>
-        </div>
-      </div>
-      <div id="pf-grid" class="grid"></div>
-    </div>
-  </section>
-
-  <section id="view-settings" class="view">
-    <div class="topbar">
-      <button class="btn sec" id="btn-back-pf">← رجوع</button>
-      <strong>الإعدادات والخصوصية</strong>
-      <span></span>
-    </div>
-    <div class="page">
-      <div class="card" style="display:flex;flex-direction:column;gap:8px;">
-        <button class="btn sec" id="set-accounts">إدارة الحسابات وتبديلها</button>
-        <button class="btn sec" id="set-create">إنشاء حساب جديد</button>
-        <button class="btn sec" id="set-edit">تعديل الملف الشخصي</button>
-        <button class="btn sec" id="set-mute">تبديل الصوت الافتراضي</button>
-        <button class="btn" id="set-reset">إعادة ضبط البيانات</button>
-      </div>
-    </div>
-  </section>
-
-  <div id="sheet-backdrop" class="backdrop"></div>
-  <div id="sheet" class="sheet">
-    <div class="sheet-head">
-      <span id="sheet-title">نافذة</span>
-      <button id="sheet-close" style="background:none;border:0;color:#fff;font-size:18px;cursor:pointer;">✕</button>
-    </div>
-    <div id="sheet-body" class="sheet-body"></div>
-  </div>
 
   <nav>
-    <button data-tab="home" class="active">🏠<br>الرئيسية</button>
-    <button data-tab="friends">👥<br>الأصدقاء</button>
-    <button data-tab="upload">➕<br>نشر</button>
-    <button data-tab="inbox">💬<br>الوارد</button>
-    <button data-tab="profile">👤<br>الملف</button>
+    <button data-v="v-feed" class="active">الرئيسية</button>
+    <button data-v="v-post">نشر</button>
+    <button data-v="v-acc">الحسابات</button>
   </nav>
 
   <script>
     (function () {
-      const showErr = (msg) => {
-        const b = document.getElementById("err-banner");
-        if (!b) return;
-        b.style.display = "block";
-        b.textContent = "تنبيه: " + msg;
-      };
-      window.addEventListener("error", e => showErr(e.message || "خطأ جافاسكربت"));
-
-      const AVA = (bg, fg, t) => "data:image/svg+xml;utf8," + encodeURIComponent(
-        `<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120"><rect width="120" height="120" fill="${bg}"/><circle cx="60" cy="46" r="22" fill="${fg}"/><rect x="24" y="76" width="72" height="32" rx="16" fill="${fg}"/><text x="60" y="114" font-size="12" text-anchor="middle" fill="#fff">${t}</text></svg>`
-      );
-
-      const KEY = "monttok_safe_v1";
-      const state = {
-        mode: "foryou",
+      const KEY = "monttok_lite_v1";
+      const seed = {
         muted: true,
-        activeId: "me",
-        following: ["ali"],
-        accounts: {
-          me: { id: "me", name: "أبو مكة", handle: "@monttok", bio: "منصة MontTok", avatar: AVA("#23192d", "#fe2c55", "MK") },
-          ali: { id: "ali", name: "علي الأنباري", handle: "@ali_anbar", bio: "مقاطع وصناع محتوى", avatar: AVA("#132638", "#25f4ee", "ALI") }
+        active: "u1",
+        users: {
+          u1: { id: "u1", name: "أبو مكة", handle: "@monttok" },
+          u2: { id: "u2", name: "علي", handle: "@ali_iq" }
         },
         posts: [
-          { id: "p1", userId: "ali", title: "مقطع تجريبي 1 #MontTok", src: "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4", likes: 120, liked: false, comments: ["رهيب 🔥"] },
-          { id: "p2", userId: "me", title: "مقطع تجريبي 2 #Iraq", src: "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4", likes: 64, liked: false, comments: [] }
-        ],
-        messages: ["أهلاً بك في MontTok"]
+          { id: "p1", uid: "u2", title: "عرض سريع #MontTok", src: "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4", likes: 24, comments: ["ممتاز"] }
+        ]
       };
-
+      let db = seed;
       try {
-        const saved = JSON.parse(localStorage.getItem(KEY) || "null");
-        if (saved && saved.accounts && saved.posts) Object.assign(state, saved);
+        const raw = JSON.parse(localStorage.getItem(KEY) || "null");
+        if (raw && raw.users && raw.posts) db = { ...seed, ...raw, users: { ...seed.users, ...raw.users } };
       } catch {}
 
-      const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch {} };
-      const curUser = () => state.accounts[state.activeId] || state.accounts.me;
-      const esc = s => String(s ?? "").replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
+      const save = () => { try { localStorage.setItem(KEY, JSON.stringify(db)); } catch {} };
+      const esc = s => String(s || "").replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
 
-      function openSheet(title, html) {
-        document.getElementById("sheet-title").textContent = title;
-        document.getElementById("sheet-body").innerHTML = html;
-        document.getElementById("sheet-backdrop").classList.add("open");
-        document.getElementById("sheet").classList.add("open");
-      }
-      function closeSheet() {
-        document.getElementById("sheet-backdrop").classList.remove("open");
-        document.getElementById("sheet").classList.remove("open");
-      }
-      document.getElementById("sheet-backdrop").onclick = closeSheet;
-      document.getElementById("sheet-close").onclick = closeSheet;
-
-      function switchView(id, tab) {
-        document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
-        document.getElementById(id).classList.add("active");
-        document.getElementById("top-bar").style.display = id === "view-home" ? "flex" : "none";
-        if (tab) document.querySelectorAll("nav button").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
-      }
+      window.addEventListener("error", e => {
+        const el = document.getElementById("err");
+        el.style.display = "block";
+        el.textContent = "خطأ: " + (e.message || "تشغيل");
+      });
 
       document.querySelectorAll("nav button").forEach(btn => {
         btn.onclick = () => {
-          const t = btn.dataset.tab;
-          switchView("view-" + t, t);
-          if (t === "home") renderFeed();
-          if (t === "friends") renderFriends();
-          if (t === "inbox") renderInbox();
-          if (t === "profile") renderProfile();
+          document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+          document.getElementById(btn.dataset.v).classList.add("active");
+          document.querySelectorAll("nav button").forEach(x => x.classList.toggle("active", x === btn));
+          if (btn.dataset.v === "v-acc") renderAccounts();
         };
       });
-
-      document.querySelectorAll("#feed-tabs span").forEach(sp => {
-        sp.onclick = () => {
-          state.mode = sp.dataset.mode;
-          document.querySelectorAll("#feed-tabs span").forEach(x => x.classList.toggle("active", x === sp));
-          renderFeed();
-        };
-      });
-
-      document.getElementById("btn-audio").onclick = () => {
-        state.muted = !state.muted;
-        document.getElementById("btn-audio").textContent = state.muted ? "🔇" : "🔊";
-        document.querySelectorAll("#feed-list video").forEach(v => v.muted = state.muted);
-      };
 
       function renderFeed() {
-        const list = state.mode === "following"
-          ? state.posts.filter(p => state.following.includes(p.userId) || p.userId === state.activeId)
-          : state.posts;
-        const box = document.getElementById("feed-list");
-        box.innerHTML = list.map(p => {
-          const u = state.accounts[p.userId] || curUser();
-          const isF = state.following.includes(u.id);
-          return `
-            <article class="card-post">
-              <video src="${p.src}" controls playsinline loop ${state.muted ? "muted" : ""} preload="metadata"></video>
-              <div class="post-meta">
-                <div class="post-user">
-                  <img src="${u.avatar}" />
-                  <div><strong>${esc(u.name)}</strong><div style="color:var(--muted);font-size:12px;">${esc(u.handle)}</div></div>
-                </div>
-                <div>${esc(p.title)}</div>
-                <div class="actions-row">
-                  <button class="btn sec" onclick="likePost('${p.id}')">♥ ${p.likes}</button>
-                  <button class="btn sec" onclick="commentPost('${p.id}')">💬 ${p.comments.length}</button>
-                  ${u.id !== state.activeId ? `<button class="btn ${isF ? "sec" : ""}" onclick="followUser('${u.id}')">${isF ? "متابَع" : "متابعة"}</button>` : ""}
-                </div>
+        const term = document.getElementById("q").value.trim().toLowerCase();
+        const users = Object.values(db.users).filter(u => !term || u.name.toLowerCase().includes(term) || u.handle.toLowerCase().includes(term));
+        const posts = db.posts.filter(p => {
+          const u = db.users[p.uid] || { name: "", handle: "" };
+          return !term || p.title.toLowerCase().includes(term) || u.name.toLowerCase().includes(term) || u.handle.toLowerCase().includes(term);
+        });
+
+        let out = "";
+        if (term && users.length) {
+          out += `<div class="card body"><strong>الحسابات</strong>` + users.map(u =>
+            `<div class="row"><span>${esc(u.name)} <span class="mut ltr">${esc(u.handle)}</span></span>${u.id === db.active ? '<span class="mut">الحالي</span>' : `<button onclick="pickAcc('${u.id}')">تبديل</button>`}</div>`
+          ).join("") + `</div>`;
+        }
+
+        out += posts.length ? posts.map(p => {
+          const u = db.users[p.uid] || { name: "مستخدم", handle: "" };
+          return `<article class="card">
+            <video src="${p.src}" controls playsinline loop ${db.muted ? "muted" : ""} preload="metadata"></video>
+            <div class="body">
+              <div class="row"><strong>${esc(u.name)}</strong><span class="mut ltr">${esc(u.handle)}</span></div>
+              <div>${esc(p.title)}</div>
+              <div class="row">
+                <button onclick="likePost('${p.id}')">♥ ${p.likes}</button>
+                <span class="mut">${p.comments.length} تعليق</span>
               </div>
-            </article>
-          `;
-        }).join("");
+              <div class="row">
+                <input id="c-${p.id}" placeholder="أضف تعليق..." />
+                <button onclick="addComment('${p.id}')">إرسال</button>
+              </div>
+              ${p.comments.map(c => `<div class="mut">• ${esc(c)}</div>`).join("")}
+            </div>
+          </article>`;
+        }).join("") : `<div class="mut" style="text-align:center;padding:24px;">لا توجد نتائج</div>`;
+
+        document.getElementById("v-feed").innerHTML = out;
+        document.getElementById("mute-btn").textContent = db.muted ? "🔇" : "🔊";
       }
 
-      window.likePost = (id) => { const p = state.posts.find(x => x.id === id); if (!p) return; p.liked = !p.liked; p.likes += p.liked ? 1 : -1; save(); renderFeed(); };
-      window.followUser = (id) => { state.following = state.following.includes(id) ? state.following.filter(x => x !== id) : [...state.following, id]; save(); renderFeed(); renderFriends(); };
-      window.commentPost = (id) => {
-        const p = state.posts.find(x => x.id === id); if (!p) return;
-        openSheet("التعليقات", `
-          <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:12px;">
-            ${p.comments.map(c => `<div style="background:var(--surface-2);padding:8px 10px;border-radius:8px;">${esc(c)}</div>`).join("") || "<div style='color:var(--muted)'>لا توجد تعليقات</div>"}
-          </div>
-          <div style="display:flex;gap:8px;">
-            <input id="new-c" class="field" style="margin:0;flex:1;" placeholder="اكتب تعليقاً..." />
-            <button class="btn" onclick="addComment('${id}')">إرسال</button>
-          </div>
-        `);
+      window.likePost = id => { const p = db.posts.find(x => x.id === id); if (p) { p.likes++; save(); renderFeed(); } };
+      window.addComment = id => {
+        const inp = document.getElementById("c-" + id);
+        const p = db.posts.find(x => x.id === id);
+        if (inp && p && inp.value.trim()) { p.comments.push(inp.value.trim()); save(); renderFeed(); }
       };
-      window.addComment = (id) => {
-        const inp = document.getElementById("new-c"); const v = inp?.value.trim(); if (!v) return;
-        const p = state.posts.find(x => x.id === id); p.comments.push(v); save(); commentPost(id); renderFeed();
-      };
+      window.pickAcc = id => { db.active = id; save(); renderAccounts(); renderFeed(); };
 
-      function renderFriends() {
-        document.getElementById("friends-list").innerHTML = Object.values(state.accounts)
-          .filter(u => u.id !== state.activeId)
-          .map(u => `<div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;">
-            <div><strong>${esc(u.name)}</strong><div style="color:var(--muted);font-size:12px;">${esc(u.handle)}</div></div>
-            <button class="btn ${state.following.includes(u.id) ? "sec" : ""}" onclick="followUser('${u.id}')">${state.following.includes(u.id) ? "متابَع" : "متابعة"}</button>
-          </div>`).join("");
+      function renderAccounts() {
+        document.getElementById("acc-list").innerHTML = Object.values(db.users).map(u =>
+          `<div class="row" style="padding:6px 0;"><div><strong>${esc(u.name)}</strong> <span class="mut ltr">${esc(u.handle)}</span></div>${u.id === db.active ? '<span class="mut">الحالي</span>' : `<button onclick="pickAcc('${u.id}')">تبديل</button>`}</div>`
+        ).join("");
       }
 
-      function renderInbox() {
-        document.getElementById("msg-list").innerHTML = state.messages.map(m => `<div style="background:var(--surface-2);padding:8px 10px;border-radius:8px;">${esc(m)}</div>`).join("");
-      }
-      document.getElementById("msg-form").onsubmit = e => {
-        e.preventDefault(); const i = document.getElementById("msg-input"); if (!i.value.trim()) return;
-        state.messages.push(i.value.trim()); i.value = ""; save(); renderInbox();
+      document.getElementById("q").oninput = renderFeed;
+      document.getElementById("mute-btn").onclick = () => {
+        db.muted = !db.muted;
+        save();
+        document.querySelectorAll("video").forEach(v => v.muted = db.muted);
+        document.getElementById("mute-btn").textContent = db.muted ? "🔇" : "🔊";
       };
-
-      function renderProfile() {
-        const u = curUser();
-        document.getElementById("pf-title").textContent = u.name;
-        document.getElementById("pf-ava").src = u.avatar;
-        document.getElementById("pf-name").textContent = u.name;
-        document.getElementById("pf-handle").textContent = u.handle;
-        document.getElementById("pf-bio").textContent = u.bio;
-        const mine = state.posts.filter(p => p.userId === u.id);
-        document.getElementById("pf-grid").innerHTML = mine.map(p => `<div class="tile"><video src="${p.src}" muted playsinline></video></div>`).join("");
-      }
-
-      document.getElementById("btn-search").onclick = () => {
-        openSheet("بحث", `<input id="q-inp" class="field" placeholder="ابحث عن مستخدم أو مقطع..." oninput="runSearch(this.value)" /><div id="q-res"></div>`);
-        runSearch("");
-      };
-      window.runSearch = (q) => {
-        const t = q.toLowerCase();
-        const users = Object.values(state.accounts).filter(u => u.name.toLowerCase().includes(t) || u.handle.toLowerCase().includes(t));
-        const posts = state.posts.filter(p => p.title.toLowerCase().includes(t));
-        document.getElementById("q-res").innerHTML =
-          users.map(u => `<div style="padding:8px;border-bottom:1px solid var(--line);"><strong>${esc(u.name)}</strong> (${esc(u.handle)})</div>`).join("") +
-          posts.map(p => `<div style="padding:8px;border-bottom:1px solid var(--line);">${esc(p.title)}</div>`).join("");
-      };
-
-      const openAccountsSheet = () => {
-        openSheet("الحسابات", Object.values(state.accounts).map(u => `
-          <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;">
-            <div><strong>${esc(u.name)}</strong><div style="color:var(--muted);font-size:12px;">${esc(u.handle)}</div></div>
-            ${u.id === state.activeId ? "<span style='color:var(--cyan)'>الحالي</span>" : `<button class="btn" onclick="pickAcc('${u.id}')">تبديل</button>`}
-          </div>
-        `).join("") + `<button class="btn sec" style="width:100%;margin-top:10px;" onclick="openCreateAcc()">+ إنشاء حساب جديد</button>`);
-      };
-      window.pickAcc = (id) => { state.activeId = id; save(); closeSheet(); renderProfile(); renderFeed(); };
-      window.openCreateAcc = () => {
-        openSheet("إنشاء حساب", `
-          <input id="c-name" class="field" placeholder="الاسم" />
-          <input id="c-handle" class="field" placeholder="المعرّف بدون @" />
-          <button class="btn" style="width:100%;" onclick="createAcc()">إنشاء</button>
-        `);
-      };
-      window.createAcc = () => {
-        const name = document.getElementById("c-name").value.trim() || "حساب جديد";
-        const handle = "@" + (document.getElementById("c-handle").value.trim().replace(/^@/, "") || "user" + Date.now().toString().slice(-3));
-        const id = "u_" + Date.now();
-        state.accounts[id] = { id, name, handle, bio: "", avatar: AVA("#1f2937", "#25f4ee", "NEW") };
-        state.activeId = id; save(); closeSheet(); renderProfile(); renderFeed();
-      };
-
-      document.getElementById("btn-open-settings").onclick = () => switchView("view-settings", "profile");
-      document.getElementById("btn-back-pf").onclick = () => { switchView("view-profile", "profile"); renderProfile(); };
-      document.getElementById("btn-accounts").onclick = openAccountsSheet;
-      document.getElementById("set-accounts").onclick = openAccountsSheet;
-      document.getElementById("set-create").onclick = openCreateAcc;
-      document.getElementById("btn-edit-pf").onclick = () => {
-        const u = curUser();
-        openSheet("تعديل الحساب", `<input id="e-name" class="field" value="${esc(u.name)}" /><textarea id="e-bio" class="field">${esc(u.bio)}</textarea><button class="btn" style="width:100%;" onclick="savePf()">حفظ</button>`);
-      };
-      document.getElementById("set-edit").onclick = () => document.getElementById("btn-edit-pf").click();
-      window.savePf = () => { const u = curUser(); u.name = document.getElementById("e-name").value.trim() || u.name; u.bio = document.getElementById("e-bio").value.trim(); save(); closeSheet(); renderProfile(); };
-      document.getElementById("set-mute").onclick = () => document.getElementById("btn-audio").click();
-      document.getElementById("set-reset").onclick = () => { localStorage.removeItem(KEY); location.reload(); };
-
       document.getElementById("up-btn").onclick = () => {
         const file = document.getElementById("up-file").files?.[0];
         if (!file) return;
-        state.posts.unshift({ id: "p_" + Date.now(), userId: state.activeId, title: document.getElementById("up-title").value.trim() || "مقطع جديد", src: URL.createObjectURL(file), likes: 0, liked: false, comments: [] });
-        save(); switchView("view-home", "home"); renderFeed();
+        db.posts.unshift({ id: "p" + Date.now(), uid: db.active, title: document.getElementById("up-title").value.trim() || "مقطع جديد", src: URL.createObjectURL(file), likes: 0, comments: [] });
+        save();
+        document.getElementById("up-title").value = "";
+        document.getElementById("up-file").value = "";
+        document.querySelector('nav button[data-v="v-feed"]').click();
+        renderFeed();
       };
+      document.getElementById("acc-add").onclick = () => {
+        const name = document.getElementById("acc-name").value.trim();
+        const handle = "@" + (document.getElementById("acc-handle").value.trim().replace(/^@/, "") || "user" + Date.now().toString().slice(-3));
+        if (!name) return;
+        const id = "u" + Date.now();
+        db.users[id] = { id, name, handle };
+        db.active = id;
+        save();
+        document.getElementById("acc-name").value = "";
+        document.getElementById("acc-handle").value = "";
+        renderAccounts();
+        renderFeed();
+      };
+      document.getElementById("reset-btn").onclick = () => { localStorage.removeItem(KEY); location.reload(); };
 
       renderFeed();
-      renderProfile();
+      renderAccounts();
     })();
   </script>
 </body>
