@@ -312,90 +312,74 @@ async function saveProf(){if(!user)return openAuth();let avatar_url;const f=docu
 </script>
 <script>
 (function () {
-  if (document.getElementById("mt-fix-comments-box")) return;
+  document.getElementById("mt-fix-comments-box")?.remove();
 
   const box = document.createElement("div");
   box.id = "mt-fix-comments-box";
-  box.style.cssText = [
-    "position:fixed",
-    "left:0",
-    "right:0",
-    "bottom:64px",
-    "height:58vh",
-    "background:#141418",
-    "color:#fff",
-    "border-radius:18px 18px 0 0",
-    "z-index:100000",
-    "display:none",
-    "flex-direction:column",
-    "box-shadow:0 -8px 30px rgba(0,0,0,.7)",
-    "font-family:inherit"
-  ].join(";");
+  box.style.cssText =
+    "position:fixed;left:0;right:0;bottom:68px;max-height:60vh;background:#141418;color:#fff;" +
+    "border-radius:18px 18px 0 0;z-index:2147483647;display:none;flex-direction:column;" +
+    "box-shadow:0 -8px 30px rgba(0,0,0,.85);";
 
-  box.innerHTML = `
-    <div style="display:flex;align-items:center;justify-content:space-between;padding:12px 16px;border-bottom:1px solid #26262e;">
-      <strong style="font-size:15px;">التعليقات</strong>
-      <button id="mtFixCloseCmt" type="button" style="background:#26262e;color:#fff;border:0;border-radius:8px;padding:4px 10px;font-size:15px;">✕</button>
-    </div>
-    <div id="mtFixCmtList" style="flex:1;overflow-y:auto;padding:12px 16px;display:flex;flex-direction:column;gap:10px;">
-      <div style="color:#9a9aa6;font-size:13px;text-align:center;margin-top:20px;">لا توجد تعليقات بعد — اكتب أول تعليق</div>
-    </div>
-    <form id="mtFixCmtForm" style="display:flex;gap:8px;padding:10px 12px;border-top:1px solid #26262e;background:#0e0e12;">
-      <input id="mtFixCmtInput" type="text" placeholder="أضف تعليقاً..." required
-        style="flex:1;background:#1d1d24;color:#fff;border:1px solid #32323d;border-radius:999px;padding:10px 14px;font-size:14px;outline:none;" />
-      <button type="submit" style="background:#fe2c55;color:#fff;border:0;border-radius:999px;padding:0 16px;font-weight:700;cursor:pointer;">إرسال</button>
-    </form>
-  `;
+  box.innerHTML =
+    '<div style="display:flex;align-items:center;justify-content:space-between;padding:12px 16px;border-bottom:1px solid #26262e;">' +
+      '<strong style="font-size:15px;">التعليقات</strong>' +
+      '<button id="mtFixCloseCmt" type="button" style="background:#26262e;color:#fff;border:0;border-radius:8px;padding:4px 12px;font-size:15px;">✕</button>' +
+    '</div>' +
+    '<div id="mtFixCmtList" style="padding:12px 16px;overflow-y:auto;min-height:90px;max-height:34vh;display:flex;flex-direction:column;gap:8px;"></div>' +
+    '<form id="mtFixCmtForm" style="display:flex;gap:8px;padding:10px 12px;border-top:1px solid #26262e;background:#0d0d11;">' +
+      '<input id="mtFixCmtInput" type="text" placeholder="اكتب تعليقك..." required ' +
+        'style="flex:1;min-width:0;background:#1f1f27;color:#fff;border:1px solid #3a3a47;border-radius:999px;padding:10px 14px;font-size:15px;" />' +
+      '<button type="submit" style="background:#fe2c55;color:#fff;border:0;border-radius:999px;padding:0 16px;font-weight:700;">إرسال</button>' +
+    '</form>';
+
   document.body.appendChild(box);
 
   const key = "mt_comments_v1";
-  const load = () => JSON.parse(localStorage.getItem(key) || "[]");
-  const save = (arr) => localStorage.setItem(key, JSON.stringify(arr));
+  const load = () => { try { return JSON.parse(localStorage.getItem(key) || "[]"); } catch { return []; } };
+  const save = (v) => { try { localStorage.setItem(key, JSON.stringify(v)); } catch {} };
 
   function render() {
     const list = document.getElementById("mtFixCmtList");
     const items = load();
-    if (!items.length) {
-      list.innerHTML = `<div style="color:#9a9aa6;font-size:13px;text-align:center;margin-top:20px;">لا توجد تعليقات بعد — اكتب أول تعليق</div>`;
-      return;
-    }
-    list.innerHTML = items.map(t =>
-      `<div style="background:#1e1e26;padding:9px 12px;border-radius:12px;font-size:14px;line-height:1.45;">${t.replace(/</g,"&lt;")}</div>`
-    ).join("");
+    list.innerHTML = items.length
+      ? items.map(t => '<div style="background:#1e1e27;padding:9px 12px;border-radius:12px;font-size:14px;">' + t.replace(/</g,"&lt;") + '</div>').join("")
+      : '<div style="color:#9a9aa6;font-size:13px;text-align:center;padding:12px 0;">لا توجد تعليقات بعد</div>';
     list.scrollTop = list.scrollHeight;
   }
 
-  window.mtOpenComments = function () {
+  function openBox() {
     render();
     box.style.display = "flex";
-    setTimeout(() => document.getElementById("mtFixCmtInput")?.focus(), 80);
-  };
+    setTimeout(() => document.getElementById("mtFixCmtInput")?.focus(), 100);
+  }
 
   document.getElementById("mtFixCloseCmt").onclick = () => { box.style.display = "none"; };
 
   document.getElementById("mtFixCmtForm").onsubmit = (e) => {
     e.preventDefault();
     const inp = document.getElementById("mtFixCmtInput");
-    const val = inp.value.trim();
-    if (!val) return;
+    const txt = inp.value.trim();
+    if (!txt) return;
     const items = load();
-    items.push(val);
+    items.push(txt);
     save(items);
     inp.value = "";
     render();
   };
 
-  // comment hook
   document.addEventListener("click", (ev) => {
-    const btn = ev.target.closest('button, [role="button"], .comment-btn, [class*="comment"]');
-    if (!btn || box.contains(btn)) return;
-    const txt = (btn.innerText || "") + " " + (btn.className || "") + " " + (btn.id || "");
-    if (/comment|تعليق/i.test(txt) && btn.offsetHeight < 90) {
+    const el = ev.target.closest("button,a,[role='button'],[class*='comment'],[id*='comment']");
+    if (!el || box.contains(el)) return;
+    const info = (el.innerText || "") + " " + (el.className || "") + " " + (el.id || "") + " " + (el.getAttribute("aria-label") || "");
+    if (/comment|تعليق/i.test(info)) {
       ev.preventDefault();
-      window.mtOpenComments();
+      ev.stopPropagation();
+      openBox();
     }
   }, true);
 })();
 </script>
+
 
 </body></html>
