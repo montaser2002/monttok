@@ -87,7 +87,7 @@
       display: block;
     }
 
-    /* Right/Left TikTok Action Rail */
+    /* TikTok Action Rail */
     .rail {
       position: absolute;
       left: 10px;
@@ -167,7 +167,7 @@
     .caption .handle { font-weight: 800; font-size: 15px; margin-bottom: 5px; cursor: pointer; }
     .caption .desc { font-size: 14px; line-height: 1.4; color: rgba(255,255,255,.95); }
 
-    /* User Profile Sheet / Page */
+    /* Profile Page */
     .page { padding: 16px 14px 28px; }
     .back-bar {
       display: flex;
@@ -189,6 +189,12 @@
       width: 84px; height: 84px; border-radius: 50%;
       object-fit: cover; border: 2px solid #fff; background: var(--surface-2);
     }
+    .handle-ltr {
+      direction: ltr;
+      unicode-bidi: isolate;
+      color: var(--muted);
+      font-size: 13px;
+    }
     .stats {
       display: flex;
       gap: 24px;
@@ -200,9 +206,10 @@
     .stats span { font-size: 12px; color: var(--muted); }
     .grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 4px;
       margin-top: 12px;
+      width: 100%;
     }
     .tile {
       position: relative;
@@ -211,7 +218,7 @@
       overflow: hidden;
       cursor: pointer;
     }
-    .tile video { width: 100%; height: 100%; object-fit: cover; }
+    .tile video { width: 100%; height: 100%; object-fit: cover; display: block; }
     .tile-del {
       position: absolute;
       top: 6px; left: 6px;
@@ -351,7 +358,7 @@
       <div class="profile-top">
         <img id="pf-avatar" alt="صورة الحساب" />
         <strong id="pf-name" style="font-size:18px;"></strong>
-        <span id="pf-handle" style="color:var(--muted);font-size:13px;"></span>
+        <span id="pf-handle" class="handle-ltr"></span>
         <div class="stats">
           <div><strong id="pf-following">0</strong><span>أتابع</span></div>
           <div><strong id="pf-followers">0</strong><span>متابعون</span></div>
@@ -390,16 +397,17 @@
     );
 
     const USERS = {
-      me: { id: "me", name: "أبا سرحان", handle: "@monttok", avatar: AVA("#1f1f2b", "#fe2c55", "ME"), followers: 120 },
+      me: { id: "me", name: "أبو مكة", handle: "@monttok", avatar: AVA("#1f1f2b", "#fe2c55", "MK"), followers: 120 },
       ali: { id: "ali", name: "علي الأنباري", handle: "@ali_anbar", avatar: AVA("#162436", "#25f4ee", "ALI"), followers: 480 },
       sara: { id: "sara", name: "سارة", handle: "@sara_v", avatar: AVA("#31192b", "#f472b6", "SAR"), followers: 910 }
     };
 
-    const KEY = "monttok_tt_v1";
+    const KEY = "monttok_tt_v2";
     const initState = () => ({
       feedMode: "foryou",
       following: ["ali"],
       viewingUserId: "me",
+      myAvatar: USERS.me.avatar,
       posts: [
         {
           id: "p1", userId: "ali",
@@ -423,6 +431,7 @@
       try { return { ...initState(), ...JSON.parse(localStorage.getItem(KEY) || "{}") }; }
       catch { return initState(); }
     })();
+    USERS.me.avatar = state.myAvatar || USERS.me.avatar;
 
     let activePostId = null;
     const saveState = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch {} };
@@ -435,6 +444,7 @@
       document.getElementById("top-tabs").style.display = tab === "home" ? "flex" : "none";
       if (tab === "profile") {
         state.viewingUserId = "me";
+        document.getElementById("pf-back-bar").style.display = "none";
         renderProfile();
       }
       if (tab === "friends") renderFriends();
@@ -605,7 +615,14 @@
           const f = e.target.files?.[0];
           if (!f) return;
           const r = new FileReader();
-          r.onload = () => { USERS.me.avatar = String(r.result); renderProfile(); renderFeed(); };
+          r.onload = () => {
+            const url = String(r.result);
+            USERS.me.avatar = url;
+            state.myAvatar = url;
+            saveState();
+            renderProfile();
+            renderFeed();
+          };
           r.readAsDataURL(f);
         };
       } else {
@@ -629,7 +646,7 @@
           <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;">
             <div style="display:flex;align-items:center;gap:10px;cursor:pointer;" onclick="openUserProfile('${u.id}', false)">
               <img src="${u.avatar}" style="width:46px;height:46px;border-radius:50%;object-fit:cover;" />
-              <div><strong>${esc(u.name)}</strong><div style="color:var(--muted);font-size:12px;">${u.handle}</div></div>
+              <div><strong>${esc(u.name)}</strong><div class="handle-ltr">${u.handle}</div></div>
             </div>
             <button class="btn ${isFollow ? "sec" : ""}" onclick="toggleFollow('${u.id}')">${isFollow ? "متابَع" : "متابعة"}</button>
           </div>
