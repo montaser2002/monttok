@@ -111,5 +111,132 @@ async function saveProf(){if(!user)return openAuth();let avatar_url;const f=docu
   obs.observe(document.body, { childList: true, subtree: true });
   hookAuthModal();
 </script>
+<!-- شريط التنقل السفلي بأسلوب تيك توك -->
+<nav id="mt-bottom-nav" class="mt-bottom-nav" dir="rtl">
+  <button data-tab="home" class="active"><span>🏠</span><small>الرئيسية</small></button>
+  <button data-tab="friends"><span>👥</span><small>الأصدقاء</small></button>
+  <button data-tab="create" class="mt-plus"><span>+</span></button>
+  <button data-tab="inbox"><span>📥</span><small>الوارد</small></button>
+  <button data-tab="profile"><span>👤</span><small>الملف</small></button>
+</nav>
+
+<!-- نافذة التعليقات السفلية -->
+<div id="mt-comments-sheet" class="mt-sheet hidden" dir="rtl">
+  <div class="mt-sheet-header">
+    <button onclick="mtCloseSheets()">✕</button>
+    <strong id="mt-comments-count">0 تعليق</strong>
+    <span></span>
+  </div>
+  <div id="mt-comments-list" class="mt-sheet-body"></div>
+  <div class="mt-comment-input">
+    <button type="button" onclick="mtInsertAt()">@</button>
+    <input id="mt-comment-text" type="text" placeholder="إضافة تعليق..." />
+    <button type="button" onclick="mtSendComment()">إرسال</button>
+  </div>
+</div>
+
+<!-- نافذة الإرسال والمشاركة السفلية -->
+<div id="mt-share-sheet" class="mt-sheet hidden" dir="rtl">
+  <div class="mt-sheet-header">
+    <button onclick="mtCloseSheets()">✕</button>
+    <strong>إرسال إلى</strong>
+    <span></span>
+  </div>
+  <div class="mt-share-grid">
+    <button onclick="mtCopyLink()">🔗<small>نسخ الرابط</small></button>
+    <button onclick="mtRepost()">🔁<small>إعادة النشر</small></button>
+    <button onclick="mtDownload()">⬇️<small>تنزيل</small></button>
+    <button onclick="mtNotInterested()">💔<small>غير مهتم</small></button>
+    <button onclick="mtReport()">⚠️<small>إبلاغ</small></button>
+  </div>
+</div>
+
+<!-- لوحة الإعدادات -->
+<div id="mt-settings-modal" class="mt-modal hidden" dir="rtl">
+  <div class="mt-modal-card">
+    <div class="mt-modal-head">
+      <strong>الإعدادات</strong>
+      <button onclick="mtToggleSettings(false)">✕</button>
+    </div>
+    <div class="mt-settings-list">
+      <button onclick="mtToast('إدارة الحساب وFirebase Auth')">الحساب والأمان</button>
+      <button onclick="mtToast('إعدادات الخصوصية والتعليقات')">الخصوصية</button>
+      <button onclick="mtToast('تفعيل زر حذف الفيديو من ملفك')">إدارة وحذف الفيديوهات</button>
+      <button onclick="mtToast('تم مسح الكاش المؤقت')">مسح ذاكرة التخزين المؤقت</button>
+    </div>
+  </div>
+</div>
+
+<style>
+  .mt-bottom-nav{position:fixed;bottom:0;left:0;right:0;height:60px;background:#0b0b0d;border-top:1px solid #222;display:flex;justify-content:space-around;align-items:center;z-index:90}
+  .mt-bottom-nav button{background:none;border:none;color:#aaa;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;cursor:pointer}
+  .mt-bottom-nav button.active{color:#fff}
+  .mt-bottom-nav .mt-plus{width:44px;height:30px;border-radius:8px;background:#fff;color:#000;font-size:22px;font-weight:700;justify-content:center}
+  .mt-sheet{position:fixed;left:0;right:0;bottom:0;height:68vh;background:#141418;color:#fff;border-radius:18px 18px 0 0;z-index:120;display:flex;flex-direction:column;box-shadow:0 -8px 30px rgba(0,0,0,.6)}
+  .mt-sheet-header,.mt-modal-head{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-bottom:1px solid #26262e}
+  .mt-sheet-body{flex:1;overflow-y:auto;padding:12px 16px}
+  .mt-comment-input{display:flex;gap:8px;padding:10px 12px;border-top:1px solid #26262e;background:#0e0e12}
+  .mt-comment-input input{flex:1;background:#202028;border:none;color:#fff;padding:10px 12px;border-radius:20px}
+  .mt-share-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:16px}
+  .mt-share-grid button{background:#1f1f27;color:#fff;border:none;border-radius:12px;padding:14px 8px;display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer}
+  .mt-modal{position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:140;display:flex;align-items:center;justify-content:center;padding:16px}
+  .mt-modal-card{width:100%;max-width:420px;background:#15151b;color:#fff;border-radius:16px;overflow:hidden}
+  .mt-settings-list{display:flex;flex-direction:column}
+  .mt-settings-list button{background:none;border:none;border-bottom:1px solid #24242d;color:#fff;text-align:right;padding:14px 16px;cursor:pointer}
+  .hidden{display:none!important}
+</style>
+
+<script>
+  const mtState = { comments: ["شنو هاي 🔥"] };
+  function mtToast(msg){ if (typeof toast === "function") toast(msg); else alert(msg); }
+  function mtCloseSheets(){
+    document.getElementById("mt-comments-sheet")?.classList.add("hidden");
+    document.getElementById("mt-share-sheet")?.classList.add("hidden");
+  }
+  function mtOpenComments(){ mtCloseSheets(); mtRenderComments(); document.getElementById("mt-comments-sheet")?.classList.remove("hidden"); }
+  function mtOpenShare(){ mtCloseSheets(); document.getElementById("mt-share-sheet")?.classList.remove("hidden"); }
+  function mtToggleSettings(show){ document.getElementById("mt-settings-modal")?.classList.toggle("hidden", !show); }
+  function mtRenderComments(){
+    const list = document.getElementById("mt-comments-list");
+    const count = document.getElementById("mt-comments-count");
+    if (!list || !count) return;
+    count.textContent = `${mtState.comments.length} تعليق`;
+    list.innerHTML = mtState.comments.map((c,i)=>`<div style="padding:8px 0;border-bottom:1px solid #222"><b>مستخدم ${i+1}</b><div>${c}</div></div>`).join("");
+  }
+  function mtInsertAt(){ const inp = document.getElementById("mt-comment-text"); if(inp){ inp.value += "@"; inp.focus(); } }
+  function mtSendComment(){
+    const inp = document.getElementById("mt-comment-text");
+    const val = inp?.value?.trim();
+    if(!val) return;
+    mtState.comments.unshift(val);
+    inp.value = "";
+    mtRenderComments();
+  }
+  function mtCopyLink(){ navigator.clipboard?.writeText(location.href); mtToast("تم نسخ الرابط"); }
+  function mtRepost(){ mtToast("تمت إعادة النشر"); }
+  function mtDownload(){ mtToast("التنزيل متاح حسب إعدادات صاحب الفيديو"); }
+  function mtNotInterested(){ mtCloseSheets(); mtToast("سنقلل من هذا النوع"); }
+  function mtReport(){ mtCloseSheets(); mtToast("تم استلام البلاغ"); }
+
+  document.querySelectorAll("#mt-bottom-nav button[data-tab]").forEach(btn=>{
+    btn.addEventListener("click", ()=>{
+      const tab = btn.dataset.tab;
+      if(tab === "create") return mtToast("افتح نافذة رفع الفيديو");
+      document.querySelectorAll("#mt-bottom-nav button").forEach(b=>b.classList.remove("active"));
+      btn.classList.add("active");
+      mtToast("التبويب: " + tab);
+    });
+  });
+
+  // إيماءة سحب للأسفل لإغلاق النوافذ
+
+  let mtStartY = 0;
+  document.querySelectorAll(".mt-sheet").forEach(sheet=>{
+    sheet.addEventListener("touchstart", e=>{ mtStartY = e.touches[0].clientY; }, {passive:true});
+    sheet.addEventListener("touchend", e=>{
+      if(e.changedTouches[0].clientY - mtStartY > 90) mtCloseSheets();
+    }, {passive:true});
+  });
+</script>
 
 </body></html>
