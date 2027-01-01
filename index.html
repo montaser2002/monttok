@@ -6,12 +6,12 @@
   <title>MontTok</title>
   <style>
     :root {
-      --bg: #000000;
-      --surface: #111116;
-      --surface-2: #1a1a23;
-      --line: #282836;
+      --bg: #050508;
+      --surface: #111118;
+      --surface-2: #1b1b26;
+      --line: #2b2b3d;
       --text: #ffffff;
-      --muted: #9e9eb2;
+      --muted: #a3a3ba;
       --accent: #fe2c55;
       --cyan: #25f4ee;
       --nav-h: 60px;
@@ -21,222 +21,106 @@
       margin: 0; padding: 0; width: 100%; height: 100%;
       background: var(--bg); color: var(--text);
       font-family: system-ui, -apple-system, sans-serif;
-      overflow: hidden;
     }
-    #boot-error {
-      display: none; position: fixed; inset: 12px; z-index: 999;
-      background: #180c10; border: 1px solid var(--accent); border-radius: 14px;
-      padding: 16px; overflow: auto;
+    #err-banner {
+      display: none; position: fixed; top: 58px; left: 10px; right: 10px; z-index: 999;
+      background: #2a0d14; border: 1px solid var(--accent); color: #ffd6de;
+      padding: 10px 12px; border-radius: 12px; font-size: 13px;
     }
-
     .view {
       display: none; position: fixed; inset: 0 0 var(--nav-h) 0;
-      background: var(--bg); overflow-y: auto; z-index: 1;
+      background: var(--bg); overflow-y: auto; -webkit-overflow-scrolling: touch;
     }
     .view.active { display: block; }
 
-    /* Feed - smooth mobile scroll */
-    #view-home.active {
-      display: block;
-      overflow-y: auto;
-      -webkit-overflow-scrolling: touch;
-      scroll-snap-type: y proximity;
-      touch-action: pan-y;
-    }
     .top-bar {
-      position: fixed; top: 12px; left: 12px; right: 12px;
-      display: flex; align-items: center; justify-content: space-between;
-      z-index: 25; pointer-events: none;
+      position: fixed; top: 10px; left: 12px; right: 12px; z-index: 30;
+      display: flex; align-items: center; justify-content: space-between; pointer-events: none;
     }
-    .icon-glass {
-      pointer-events: auto;
-      width: 38px; height: 38px; border-radius: 50%;
-      background: rgba(0,0,0,.55); backdrop-filter: blur(8px);
-      border: 1px solid rgba(255,255,255,.16); color: #fff;
-      font-size: 17px; cursor: pointer; display: flex; align-items: center; justify-content: center;
+    .glass-btn {
+      pointer-events: auto; width: 38px; height: 38px; border-radius: 50%;
+      background: rgba(15,15,22,.75); border: 1px solid rgba(255,255,255,.2);
+      color: #fff; font-size: 17px; cursor: pointer;
     }
-    .top-tabs {
-      pointer-events: auto; display: flex; gap: 18px;
-      background: rgba(0,0,0,.45); padding: 6px 14px; border-radius: 999px;
+    .tabs-pill {
+      pointer-events: auto; display: flex; gap: 16px;
+      background: rgba(15,15,22,.75); padding: 6px 14px; border-radius: 999px;
+      border: 1px solid rgba(255,255,255,.12);
     }
-    .top-tabs span {
-      font-size: 15px; font-weight: 800; color: rgba(255,255,255,.68);
-      cursor: pointer; position: relative; padding-bottom: 3px;
-    }
-    .top-tabs span.active { color: #fff; }
-    .top-tabs span.active::after {
-      content: ""; position: absolute; left: 10%; right: 10%; bottom: 0;
-      height: 2.5px; background: #fff; border-radius: 2px;
-    }
+    .tabs-pill span { font-size: 14px; font-weight: 800; color: var(--muted); cursor: pointer; }
+    .tabs-pill span.active { color: #fff; }
 
-    .post {
-      position: relative; width: 100%;
-      height: calc(100vh - var(--nav-h));
-      scroll-snap-align: start; background: #000; overflow: hidden;
+    .feed-list { padding: 58px 0 24px; display: flex; flex-direction: column; gap: 14px; }
+    .card-post {
+      position: relative; width: 100%; min-height: 72vh;
+      background: #0d0d14; border-top: 1px solid #191924; border-bottom: 1px solid #191924;
+      overflow: hidden;
     }
-    .post video { width: 100%; height: 100%; object-fit: cover; display: block; background: #09090d; }
-    .post-grad {
-      position: absolute; inset: auto 0 0 0; height: 44%;
-      background: linear-gradient(to top, rgba(0,0,0,.82), transparent);
-      pointer-events: none; z-index: 5;
+    .card-post video {
+      width: 100%; height: 72vh; object-fit: cover; display: block; background: #12121c;
     }
+    .post-meta {
+      position: relative; padding: 12px 14px 16px;
+      background: linear-gradient(to top, #050508, #0d0d14);
+    }
+    .post-user { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+    .post-user img { width: 42px; height: 42px; border-radius: 50%; object-fit: cover; border: 1px solid #fff; }
+    .actions-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
 
-    .rail {
-      position: absolute; left: 10px; bottom: 22px;
-      display: flex; flex-direction: column; align-items: center; gap: 14px; z-index: 15;
-    }
-    .avatar-wrap { position: relative; width: 52px; height: 52px; margin-bottom: 4px; cursor: pointer; }
-    .avatar-wrap img {
-      width: 100%; height: 100%; border-radius: 50%; object-fit: cover;
-      border: 2px solid #fff; background: var(--surface-2);
-    }
-    .follow-plus {
-      position: absolute; left: 50%; bottom: -8px; transform: translateX(-50%);
-      width: 21px; height: 21px; border-radius: 50%;
-      background: var(--accent); color: #fff; font-size: 14px; font-weight: 900;
-      display: flex; align-items: center; justify-content: center; border: 2px solid #000;
-    }
-    .follow-plus.following { background: #22c55e; font-size: 11px; }
-    .rail-btn {
-      background: none; border: 0; color: #fff;
-      display: flex; flex-direction: column; align-items: center; gap: 2px;
-      cursor: pointer; padding: 0; text-shadow: 0 2px 8px rgba(0,0,0,.9);
-    }
-    .rail-ico { font-size: 28px; line-height: 1; transition: transform .15s ease; }
-    .rail-btn.liked .rail-ico { color: var(--accent); transform: scale(1.14); }
-    .rail-btn.saved .rail-ico { color: #facc15; }
-    .rail-cnt { font-size: 11px; font-weight: 700; }
-
-    .caption {
-      position: absolute; right: 14px; left: 78px; bottom: 22px;
-      z-index: 12; text-shadow: 0 2px 10px rgba(0,0,0,.95);
-    }
-    .caption .handle { font-weight: 800; font-size: 16px; margin-bottom: 5px; cursor: pointer; }
-    .caption .desc { font-size: 14px; line-height: 1.45; color: rgba(255,255,255,.95); }
-
-    /* Pages & Settings */
     .page { padding: 14px 14px 32px; }
     .topbar {
-      position: sticky; top: 0; z-index: 10;
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 12px 14px; background: rgba(0,0,0,.94); backdrop-filter: blur(8px);
-      border-bottom: 1px solid var(--line);
+      position: sticky; top: 0; z-index: 20; display: flex; align-items: center; justify-content: space-between;
+      padding: 12px 14px; background: #0a0a10; border-bottom: 1px solid var(--line);
     }
-    .icon-btn {
-      background: var(--surface-2); color: #fff; border: 1px solid var(--line);
-      border-radius: 10px; padding: 7px 11px; font-size: 16px; cursor: pointer;
-    }
-    .sec-title { font-size: 12px; font-weight: 800; color: var(--muted); margin: 16px 4px 8px; }
-    .menu-group { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; }
-    .menu-item {
-      width: 100%; background: none; border: 0; border-bottom: 1px solid var(--line);
-      color: #fff; padding: 14px; display: flex; align-items: center; justify-content: space-between;
-      font-size: 15px; font-weight: 600; cursor: pointer; text-align: right;
-    }
-    .menu-item:last-child { border-bottom: 0; }
-    .menu-left { display: flex; align-items: center; gap: 12px; }
-    .menu-sub { font-size: 12px; color: var(--muted); margin-left: 8px; }
-    .menu-arrow { color: var(--muted); font-size: 18px; }
-    .danger-text { color: var(--accent); }
-
-    /* Profile */
-    .profile-top { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 6px; margin-bottom: 12px; }
-    .profile-top img { width: 90px; height: 90px; border-radius: 50%; object-fit: cover; border: 2px solid #fff; background: var(--surface-2); }
-    .handle-ltr { direction: ltr; unicode-bidi: isolate; color: var(--muted); font-size: 13px; }
-    .pf-bio { font-size: 13px; color: #dcdce9; max-width: 300px; line-height: 1.5; }
-    .badge-priv { font-size: 11px; background: var(--surface-2); border: 1px solid var(--line); padding: 2px 8px; border-radius: 999px; color: var(--cyan); }
-    .stats { display: flex; gap: 26px; justify-content: center; margin: 6px 0; }
-    .stats div { text-align: center; }
-    .stats strong { display: block; font-size: 16px; }
-    .stats span { font-size: 12px; color: var(--muted); }
-    .pf-tabs { display: grid; grid-template-columns: 1fr 1fr; border-bottom: 1px solid var(--line); margin-top: 8px; }
-    .pf-tabs button { background: none; border: 0; color: var(--muted); padding: 11px; font-weight: 800; cursor: pointer; border-bottom: 2px solid transparent; }
-    .pf-tabs button.active { color: #fff; border-bottom-color: #fff; }
-    .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; margin-top: 8px; }
-    .tile { position: relative; aspect-ratio: 3/4; background: var(--surface); overflow: hidden; cursor: pointer; }
-    .tile video { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .tile-del { position: absolute; top: 6px; left: 6px; background: rgba(0,0,0,.75); color: #fff; border: 0; border-radius: 6px; padding: 3px 7px; font-size: 11px; cursor: pointer; }
-
-    .card { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 14px; margin-bottom: 12px; }
-    .btn { background: var(--accent); color: #fff; border: 0; border-radius: 11px; padding: 10px 14px; font-weight: 800; cursor: pointer; }
+    .card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 14px; margin-bottom: 12px; }
+    .btn { background: var(--accent); color: #fff; border: 0; border-radius: 10px; padding: 8px 12px; font-weight: 800; cursor: pointer; font-size: 13px; }
     .btn.sec { background: var(--surface-2); border: 1px solid var(--line); }
-    .btn.sm { padding: 6px 10px; font-size: 12px; }
-    .field {
-      width: 100%; padding: 11px 12px; border-radius: 11px;
-      border: 1px solid var(--line); background: var(--surface-2);
-      color: #fff; margin-top: 6px; margin-bottom: 12px; font-size: 14px;
-    }
+    .field { width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface-2); color: #fff; margin: 6px 0 12px; }
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+    .tile { aspect-ratio: 3/4; background: var(--surface-2); border-radius: 8px; overflow: hidden; }
+    .tile video { width: 100%; height: 100%; object-fit: cover; }
 
-    .acc-row {
-      display: flex; align-items: center; justify-content: space-between; gap: 10px;
-      padding: 10px; border-radius: 12px; background: var(--surface-2); border: 1px solid var(--line);
-    }
-    .acc-row.active { border-color: var(--accent); }
-
-    /* Sheets */
-    .backdrop { display: none; position: fixed; inset: 0; background: rgba(0,0,0,.62); z-index: 60; }
+    .backdrop { display: none; position: fixed; inset: 0; background: rgba(0,0,0,.65); z-index: 60; }
     .backdrop.open { display: block; }
     .sheet {
-      position: fixed; left: 0; right: 0; bottom: 0; max-height: 85vh;
-      background: var(--surface); border-radius: 20px 20px 0 0; z-index: 70;
-      display: flex; flex-direction: column; transform: translateY(105%); transition: transform .22s ease;
+      position: fixed; left: 0; right: 0; bottom: 0; max-height: 78vh;
+      background: var(--surface); border-radius: 18px 18px 0 0; z-index: 70;
+      transform: translateY(105%); transition: transform .2s ease; display: flex; flex-direction: column;
     }
     .sheet.open { transform: translateY(0); }
-    .sheet-head { display: flex; align-items: center; justify-content: space-between; padding: 13px 16px; border-bottom: 1px solid var(--line); font-weight: 800; }
-    .sheet-body { padding: 14px 16px 24px; overflow-y: auto; flex: 1; }
-    #cmt-sheet { height: 70vh; }
-    #cmt-list { flex: 1; overflow-y: auto; padding: 12px 16px; display: flex; flex-direction: column; gap: 12px; }
-    .cmt-row { display: flex; gap: 10px; align-items: flex-start; }
-    .cmt-row img { width: 34px; height: 34px; border-radius: 50%; object-fit: cover; }
-    .cmt-user { font-size: 12px; color: var(--muted); font-weight: 700; }
-    .cmt-txt { font-size: 14px; margin-top: 2px; }
-    #cmt-form { display: flex; gap: 8px; padding: 10px 12px 14px; border-top: 1px solid var(--line); background: #0b0b0e; }
-    #cmt-input { flex: 1; background: var(--surface-2); color: #fff; border: 1px solid var(--line); border-radius: 999px; padding: 10px 14px; font-size: 15px; outline: none; }
+    .sheet-head { display: flex; justify-content: space-between; align-items: center; padding: 12px 16px; border-bottom: 1px solid var(--line); font-weight: 800; }
+    .sheet-body { padding: 14px 16px 24px; overflow-y: auto; }
 
-    /* Toast */
-    #toast {
-      position: fixed; left: 50%; bottom: 76px; transform: translateX(-50%) translateY(20px);
-      background: rgba(24,24,32,.96); border: 1px solid var(--line); color: #fff;
-      padding: 9px 16px; border-radius: 999px; font-size: 13px; font-weight: 700;
-      opacity: 0; pointer-events: none; transition: all .2s ease; z-index: 90;
-    }
-    #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
-
-    /* Bottom Nav */
     nav {
       position: fixed; left: 0; right: 0; bottom: 0; height: var(--nav-h);
-      background: #000; border-top: 1px solid #1b1b22;
+      background: #09090f; border-top: 1px solid var(--line);
       display: grid; grid-template-columns: repeat(5, 1fr); z-index: 40;
     }
-    nav button { background: none; border: 0; color: var(--muted); font-size: 11px; font-weight: 700; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; }
+    nav button { background: none; border: 0; color: var(--muted); font-size: 11px; font-weight: 700; cursor: pointer; }
     nav button.active { color: #fff; }
-    .plus-pill {
-      background: #fff; color: #000; width: 44px; height: 29px; border-radius: 9px;
-      display: flex; align-items: center; justify-content: center; font-size: 21px; font-weight: 900;
-      box-shadow: -3px 0 0 var(--cyan), 3px 0 0 var(--accent);
-    }
   </style>
 </head>
 <body>
-  <div id="boot-error"></div>
-  <div id="toast"></div>
+  <div id="err-banner"></div>
 
   <div class="top-bar" id="top-bar">
-    <button class="icon-glass" id="btn-search" title="بحث">🔍</button>
-    <div class="top-tabs" id="top-tabs">
-      <span data-feed="following">أتابعه</span>
-      <span data-feed="foryou" class="active">لك</span>
+    <button class="glass-btn" id="btn-search">🔍</button>
+    <div class="tabs-pill" id="feed-tabs">
+      <span data-mode="following">أتابعه</span>
+      <span data-mode="foryou" class="active">لك</span>
     </div>
-    <button class="icon-glass" id="btn-feed-audio" title="الصوت">🔇</button>
+    <button class="glass-btn" id="btn-audio">🔇</button>
   </div>
 
-  <section id="view-home" class="view active"></section>
+  <section id="view-home" class="view active">
+    <div class="feed-list" id="feed-list"></div>
+  </section>
 
   <section id="view-friends" class="view">
     <div class="page">
       <div class="card">
         <h3>الأصدقاء والمتابَعون</h3>
-        <div id="friends-list" style="display:flex;flex-direction:column;gap:12px;"></div>
+        <div id="friends-list"></div>
       </div>
     </div>
   </section>
@@ -245,9 +129,9 @@
     <div class="page">
       <div class="card">
         <h3>نشر مقطع جديد</h3>
-        <input id="up-title" type="text" placeholder="اكتب وصفاً أو هاشتاغ..." class="field" />
-        <input id="up-file" type="file" accept="video/*" style="width:100%;margin-bottom:12px;" />
-        <button id="up-btn" class="btn" style="width:100%;">نشر الآن</button>
+        <input id="up-title" class="field" placeholder="اكتب وصف المقطع..." />
+        <input id="up-file" type="file" accept="video/*" style="margin-bottom:12px;width:100%;" />
+        <button class="btn" id="up-btn" style="width:100%;">نشر الآن</button>
       </div>
     </div>
   </section>
@@ -255,10 +139,10 @@
   <section id="view-inbox" class="view">
     <div class="page">
       <div class="card">
-        <h3>الوارد والرسائل</h3>
-        <div id="msg-list" style="display:flex;flex-direction:column;gap:8px;margin-bottom:12px;"></div>
+        <h3>الوارد</h3>
+        <div id="msg-list" style="display:flex;flex-direction:column;gap:8px;margin-bottom:10px;"></div>
         <form id="msg-form" style="display:flex;gap:8px;">
-          <input id="msg-input" type="text" placeholder="اكتب رسالة..." required style="flex:1;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--surface-2);color:#fff;" />
+          <input id="msg-input" class="field" style="margin:0;flex:1;" placeholder="اكتب رسالة..." required />
           <button class="btn" type="submit">إرسال</button>
         </form>
       </div>
@@ -267,13 +151,279 @@
 
   <section id="view-profile" class="view">
     <div class="topbar">
-      <button class="icon-btn" id="pf-back-btn" style="display:none;">→</button>
-      <strong id="pf-bar-title">الملف الشخصي</strong>
-      <button class="icon-btn" id="pf-settings-btn" title="الإعدادات والخصوصية">☰</button>
+      <strong id="pf-title">الملف الشخصي</strong>
+      <button class="btn sec" id="btn-open-settings">الإعدادات</button>
     </div>
     <div class="page">
-      <div class="profile-top">
-        <img id="pf-avatar" alt="صورة الحساب" />
-        <div style="display:flex;align-items:center;gap:6px;">
-          <strong id="pf-name" style="font-size:19px;"></strong>
-          <span id="pf-priv
+      <div class="card" style="text-align:center;">
+        <img id="pf-ava" style="width:80px;height:80px;border-radius:50%;object-fit:cover;border:2px solid #fff;" />
+        <h3 id="pf-name" style="margin:8px 0 2px;"></h3>
+        <div id="pf-handle" style="color:var(--muted);font-size:13px;"></div>
+        <p id="pf-bio" style="color:#d5d5e6;font-size:13px;"></p>
+        <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;">
+          <button class="btn sec" id="btn-edit-pf">تعديل الحساب</button>
+          <button class="btn sec" id="btn-accounts">تبديل / إنشاء حساب</button>
+        </div>
+      </div>
+      <div id="pf-grid" class="grid"></div>
+    </div>
+  </section>
+
+  <section id="view-settings" class="view">
+    <div class="topbar">
+      <button class="btn sec" id="btn-back-pf">← رجوع</button>
+      <strong>الإعدادات والخصوصية</strong>
+      <span></span>
+    </div>
+    <div class="page">
+      <div class="card" style="display:flex;flex-direction:column;gap:8px;">
+        <button class="btn sec" id="set-accounts">إدارة الحسابات وتبديلها</button>
+        <button class="btn sec" id="set-create">إنشاء حساب جديد</button>
+        <button class="btn sec" id="set-edit">تعديل الملف الشخصي</button>
+        <button class="btn sec" id="set-mute">تبديل الصوت الافتراضي</button>
+        <button class="btn" id="set-reset">إعادة ضبط البيانات</button>
+      </div>
+    </div>
+  </section>
+
+  <div id="sheet-backdrop" class="backdrop"></div>
+  <div id="sheet" class="sheet">
+    <div class="sheet-head">
+      <span id="sheet-title">نافذة</span>
+      <button id="sheet-close" style="background:none;border:0;color:#fff;font-size:18px;cursor:pointer;">✕</button>
+    </div>
+    <div id="sheet-body" class="sheet-body"></div>
+  </div>
+
+  <nav>
+    <button data-tab="home" class="active">🏠<br>الرئيسية</button>
+    <button data-tab="friends">👥<br>الأصدقاء</button>
+    <button data-tab="upload">➕<br>نشر</button>
+    <button data-tab="inbox">💬<br>الوارد</button>
+    <button data-tab="profile">👤<br>الملف</button>
+  </nav>
+
+  <script>
+    (function () {
+      const showErr = (msg) => {
+        const b = document.getElementById("err-banner");
+        if (!b) return;
+        b.style.display = "block";
+        b.textContent = "تنبيه: " + msg;
+      };
+      window.addEventListener("error", e => showErr(e.message || "خطأ جافاسكربت"));
+
+      const AVA = (bg, fg, t) => "data:image/svg+xml;utf8," + encodeURIComponent(
+        `<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120"><rect width="120" height="120" fill="${bg}"/><circle cx="60" cy="46" r="22" fill="${fg}"/><rect x="24" y="76" width="72" height="32" rx="16" fill="${fg}"/><text x="60" y="114" font-size="12" text-anchor="middle" fill="#fff">${t}</text></svg>`
+      );
+
+      const KEY = "monttok_safe_v1";
+      const state = {
+        mode: "foryou",
+        muted: true,
+        activeId: "me",
+        following: ["ali"],
+        accounts: {
+          me: { id: "me", name: "أبو مكة", handle: "@monttok", bio: "منصة MontTok", avatar: AVA("#23192d", "#fe2c55", "MK") },
+          ali: { id: "ali", name: "علي الأنباري", handle: "@ali_anbar", bio: "مقاطع وصناع محتوى", avatar: AVA("#132638", "#25f4ee", "ALI") }
+        },
+        posts: [
+          { id: "p1", userId: "ali", title: "مقطع تجريبي 1 #MontTok", src: "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4", likes: 120, liked: false, comments: ["رهيب 🔥"] },
+          { id: "p2", userId: "me", title: "مقطع تجريبي 2 #Iraq", src: "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4", likes: 64, liked: false, comments: [] }
+        ],
+        messages: ["أهلاً بك في MontTok"]
+      };
+
+      try {
+        const saved = JSON.parse(localStorage.getItem(KEY) || "null");
+        if (saved && saved.accounts && saved.posts) Object.assign(state, saved);
+      } catch {}
+
+      const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch {} };
+      const curUser = () => state.accounts[state.activeId] || state.accounts.me;
+      const esc = s => String(s ?? "").replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
+
+      function openSheet(title, html) {
+        document.getElementById("sheet-title").textContent = title;
+        document.getElementById("sheet-body").innerHTML = html;
+        document.getElementById("sheet-backdrop").classList.add("open");
+        document.getElementById("sheet").classList.add("open");
+      }
+      function closeSheet() {
+        document.getElementById("sheet-backdrop").classList.remove("open");
+        document.getElementById("sheet").classList.remove("open");
+      }
+      document.getElementById("sheet-backdrop").onclick = closeSheet;
+      document.getElementById("sheet-close").onclick = closeSheet;
+
+      function switchView(id, tab) {
+        document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+        document.getElementById(id).classList.add("active");
+        document.getElementById("top-bar").style.display = id === "view-home" ? "flex" : "none";
+        if (tab) document.querySelectorAll("nav button").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
+      }
+
+      document.querySelectorAll("nav button").forEach(btn => {
+        btn.onclick = () => {
+          const t = btn.dataset.tab;
+          switchView("view-" + t, t);
+          if (t === "home") renderFeed();
+          if (t === "friends") renderFriends();
+          if (t === "inbox") renderInbox();
+          if (t === "profile") renderProfile();
+        };
+      });
+
+      document.querySelectorAll("#feed-tabs span").forEach(sp => {
+        sp.onclick = () => {
+          state.mode = sp.dataset.mode;
+          document.querySelectorAll("#feed-tabs span").forEach(x => x.classList.toggle("active", x === sp));
+          renderFeed();
+        };
+      });
+
+      document.getElementById("btn-audio").onclick = () => {
+        state.muted = !state.muted;
+        document.getElementById("btn-audio").textContent = state.muted ? "🔇" : "🔊";
+        document.querySelectorAll("#feed-list video").forEach(v => v.muted = state.muted);
+      };
+
+      function renderFeed() {
+        const list = state.mode === "following"
+          ? state.posts.filter(p => state.following.includes(p.userId) || p.userId === state.activeId)
+          : state.posts;
+        const box = document.getElementById("feed-list");
+        box.innerHTML = list.map(p => {
+          const u = state.accounts[p.userId] || curUser();
+          const isF = state.following.includes(u.id);
+          return `
+            <article class="card-post">
+              <video src="${p.src}" controls playsinline loop ${state.muted ? "muted" : ""} preload="metadata"></video>
+              <div class="post-meta">
+                <div class="post-user">
+                  <img src="${u.avatar}" />
+                  <div><strong>${esc(u.name)}</strong><div style="color:var(--muted);font-size:12px;">${esc(u.handle)}</div></div>
+                </div>
+                <div>${esc(p.title)}</div>
+                <div class="actions-row">
+                  <button class="btn sec" onclick="likePost('${p.id}')">♥ ${p.likes}</button>
+                  <button class="btn sec" onclick="commentPost('${p.id}')">💬 ${p.comments.length}</button>
+                  ${u.id !== state.activeId ? `<button class="btn ${isF ? "sec" : ""}" onclick="followUser('${u.id}')">${isF ? "متابَع" : "متابعة"}</button>` : ""}
+                </div>
+              </div>
+            </article>
+          `;
+        }).join("");
+      }
+
+      window.likePost = (id) => { const p = state.posts.find(x => x.id === id); if (!p) return; p.liked = !p.liked; p.likes += p.liked ? 1 : -1; save(); renderFeed(); };
+      window.followUser = (id) => { state.following = state.following.includes(id) ? state.following.filter(x => x !== id) : [...state.following, id]; save(); renderFeed(); renderFriends(); };
+      window.commentPost = (id) => {
+        const p = state.posts.find(x => x.id === id); if (!p) return;
+        openSheet("التعليقات", `
+          <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:12px;">
+            ${p.comments.map(c => `<div style="background:var(--surface-2);padding:8px 10px;border-radius:8px;">${esc(c)}</div>`).join("") || "<div style='color:var(--muted)'>لا توجد تعليقات</div>"}
+          </div>
+          <div style="display:flex;gap:8px;">
+            <input id="new-c" class="field" style="margin:0;flex:1;" placeholder="اكتب تعليقاً..." />
+            <button class="btn" onclick="addComment('${id}')">إرسال</button>
+          </div>
+        `);
+      };
+      window.addComment = (id) => {
+        const inp = document.getElementById("new-c"); const v = inp?.value.trim(); if (!v) return;
+        const p = state.posts.find(x => x.id === id); p.comments.push(v); save(); commentPost(id); renderFeed();
+      };
+
+      function renderFriends() {
+        document.getElementById("friends-list").innerHTML = Object.values(state.accounts)
+          .filter(u => u.id !== state.activeId)
+          .map(u => `<div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;">
+            <div><strong>${esc(u.name)}</strong><div style="color:var(--muted);font-size:12px;">${esc(u.handle)}</div></div>
+            <button class="btn ${state.following.includes(u.id) ? "sec" : ""}" onclick="followUser('${u.id}')">${state.following.includes(u.id) ? "متابَع" : "متابعة"}</button>
+          </div>`).join("");
+      }
+
+      function renderInbox() {
+        document.getElementById("msg-list").innerHTML = state.messages.map(m => `<div style="background:var(--surface-2);padding:8px 10px;border-radius:8px;">${esc(m)}</div>`).join("");
+      }
+      document.getElementById("msg-form").onsubmit = e => {
+        e.preventDefault(); const i = document.getElementById("msg-input"); if (!i.value.trim()) return;
+        state.messages.push(i.value.trim()); i.value = ""; save(); renderInbox();
+      };
+
+      function renderProfile() {
+        const u = curUser();
+        document.getElementById("pf-title").textContent = u.name;
+        document.getElementById("pf-ava").src = u.avatar;
+        document.getElementById("pf-name").textContent = u.name;
+        document.getElementById("pf-handle").textContent = u.handle;
+        document.getElementById("pf-bio").textContent = u.bio;
+        const mine = state.posts.filter(p => p.userId === u.id);
+        document.getElementById("pf-grid").innerHTML = mine.map(p => `<div class="tile"><video src="${p.src}" muted playsinline></video></div>`).join("");
+      }
+
+      document.getElementById("btn-search").onclick = () => {
+        openSheet("بحث", `<input id="q-inp" class="field" placeholder="ابحث عن مستخدم أو مقطع..." oninput="runSearch(this.value)" /><div id="q-res"></div>`);
+        runSearch("");
+      };
+      window.runSearch = (q) => {
+        const t = q.toLowerCase();
+        const users = Object.values(state.accounts).filter(u => u.name.toLowerCase().includes(t) || u.handle.toLowerCase().includes(t));
+        const posts = state.posts.filter(p => p.title.toLowerCase().includes(t));
+        document.getElementById("q-res").innerHTML =
+          users.map(u => `<div style="padding:8px;border-bottom:1px solid var(--line);"><strong>${esc(u.name)}</strong> (${esc(u.handle)})</div>`).join("") +
+          posts.map(p => `<div style="padding:8px;border-bottom:1px solid var(--line);">${esc(p.title)}</div>`).join("");
+      };
+
+      const openAccountsSheet = () => {
+        openSheet("الحسابات", Object.values(state.accounts).map(u => `
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;">
+            <div><strong>${esc(u.name)}</strong><div style="color:var(--muted);font-size:12px;">${esc(u.handle)}</div></div>
+            ${u.id === state.activeId ? "<span style='color:var(--cyan)'>الحالي</span>" : `<button class="btn" onclick="pickAcc('${u.id}')">تبديل</button>`}
+          </div>
+        `).join("") + `<button class="btn sec" style="width:100%;margin-top:10px;" onclick="openCreateAcc()">+ إنشاء حساب جديد</button>`);
+      };
+      window.pickAcc = (id) => { state.activeId = id; save(); closeSheet(); renderProfile(); renderFeed(); };
+      window.openCreateAcc = () => {
+        openSheet("إنشاء حساب", `
+          <input id="c-name" class="field" placeholder="الاسم" />
+          <input id="c-handle" class="field" placeholder="المعرّف بدون @" />
+          <button class="btn" style="width:100%;" onclick="createAcc()">إنشاء</button>
+        `);
+      };
+      window.createAcc = () => {
+        const name = document.getElementById("c-name").value.trim() || "حساب جديد";
+        const handle = "@" + (document.getElementById("c-handle").value.trim().replace(/^@/, "") || "user" + Date.now().toString().slice(-3));
+        const id = "u_" + Date.now();
+        state.accounts[id] = { id, name, handle, bio: "", avatar: AVA("#1f2937", "#25f4ee", "NEW") };
+        state.activeId = id; save(); closeSheet(); renderProfile(); renderFeed();
+      };
+
+      document.getElementById("btn-open-settings").onclick = () => switchView("view-settings", "profile");
+      document.getElementById("btn-back-pf").onclick = () => { switchView("view-profile", "profile"); renderProfile(); };
+      document.getElementById("btn-accounts").onclick = openAccountsSheet;
+      document.getElementById("set-accounts").onclick = openAccountsSheet;
+      document.getElementById("set-create").onclick = openCreateAcc;
+      document.getElementById("btn-edit-pf").onclick = () => {
+        const u = curUser();
+        openSheet("تعديل الحساب", `<input id="e-name" class="field" value="${esc(u.name)}" /><textarea id="e-bio" class="field">${esc(u.bio)}</textarea><button class="btn" style="width:100%;" onclick="savePf()">حفظ</button>`);
+      };
+      document.getElementById("set-edit").onclick = () => document.getElementById("btn-edit-pf").click();
+      window.savePf = () => { const u = curUser(); u.name = document.getElementById("e-name").value.trim() || u.name; u.bio = document.getElementById("e-bio").value.trim(); save(); closeSheet(); renderProfile(); };
+      document.getElementById("set-mute").onclick = () => document.getElementById("btn-audio").click();
+      document.getElementById("set-reset").onclick = () => { localStorage.removeItem(KEY); location.reload(); };
+
+      document.getElementById("up-btn").onclick = () => {
+        const file = document.getElementById("up-file").files?.[0];
+        if (!file) return;
+        state.posts.unshift({ id: "p_" + Date.now(), userId: state.activeId, title: document.getElementById("up-title").value.trim() || "مقطع جديد", src: URL.createObjectURL(file), likes: 0, liked: false, comments: [] });
+        save(); switchView("view-home", "home"); renderFeed();
+      };
+
+      renderFeed();
+      renderProfile();
+    })();
+  </script>
+</body>
+</html>
