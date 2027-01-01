@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>MontTok — منصة المقاطع القصيرة</title>
+  <title>MontTok — المنصة والحسابات</title>
   <style>
     :root {
       --bg: #000000;
       --surface: #111116;
-      --surface-2: #1b1b24;
+      --surface-2: #1a1a23;
       --line: #282836;
       --text: #ffffff;
       --muted: #9e9eb2;
@@ -23,8 +23,6 @@
       font-family: system-ui, -apple-system, sans-serif;
       overflow: hidden;
     }
-
-    /* Safe error banner */
     #boot-error {
       display: none; position: fixed; inset: 12px; z-index: 999;
       background: #180c10; border: 1px solid var(--accent); border-radius: 14px;
@@ -47,15 +45,16 @@
       display: flex; align-items: center; justify-content: space-between;
       z-index: 25; pointer-events: none;
     }
-    .brand-pill {
+    .icon-glass {
       pointer-events: auto;
+      width: 38px; height: 38px; border-radius: 50%;
       background: rgba(0,0,0,.48); backdrop-filter: blur(8px);
-      border: 1px solid rgba(255,255,255,.14);
-      padding: 5px 10px; border-radius: 999px; font-size: 12px; font-weight: 800;
+      border: 1px solid rgba(255,255,255,.16); color: #fff;
+      font-size: 17px; cursor: pointer; display: flex; align-items: center; justify-content: center;
     }
     .top-tabs {
-      pointer-events: auto; display: flex; gap: 20px;
-      background: rgba(0,0,0,.35); padding: 6px 14px; border-radius: 999px;
+      pointer-events: auto; display: flex; gap: 18px;
+      background: rgba(0,0,0,.38); padding: 6px 14px; border-radius: 999px;
     }
     .top-tabs span {
       font-size: 15px; font-weight: 800; color: rgba(255,255,255,.68);
@@ -73,15 +72,14 @@
     }
     .post video { width: 100%; height: 100%; object-fit: cover; display: block; }
     .post-grad {
-      position: absolute; inset: auto 0 0 0; height: 42%;
-      background: linear-gradient(to top, rgba(0,0,0,.78), transparent);
+      position: absolute; inset: auto 0 0 0; height: 44%;
+      background: linear-gradient(to top, rgba(0,0,0,.82), transparent);
       pointer-events: none; z-index: 5;
     }
 
-    /* Right/Left Action Rail */
     .rail {
       position: absolute; left: 10px; bottom: 22px;
-      display: flex; flex-direction: column; align-items: center; gap: 15px; z-index: 15;
+      display: flex; flex-direction: column; align-items: center; gap: 14px; z-index: 15;
     }
     .avatar-wrap { position: relative; width: 52px; height: 52px; margin-bottom: 4px; cursor: pointer; }
     .avatar-wrap img {
@@ -97,13 +95,13 @@
     .follow-plus.following { background: #22c55e; font-size: 11px; }
     .rail-btn {
       background: none; border: 0; color: #fff;
-      display: flex; flex-direction: column; align-items: center; gap: 3px;
+      display: flex; flex-direction: column; align-items: center; gap: 2px;
       cursor: pointer; padding: 0; text-shadow: 0 2px 8px rgba(0,0,0,.9);
     }
-    .rail-ico { font-size: 29px; line-height: 1; transition: transform .15s ease; }
+    .rail-ico { font-size: 28px; line-height: 1; transition: transform .15s ease; }
     .rail-btn.liked .rail-ico { color: var(--accent); transform: scale(1.14); }
     .rail-btn.saved .rail-ico { color: #facc15; }
-    .rail-cnt { font-size: 12px; font-weight: 700; }
+    .rail-cnt { font-size: 11px; font-weight: 700; }
 
     .caption {
       position: absolute; right: 14px; left: 78px; bottom: 22px;
@@ -111,82 +109,76 @@
     }
     .caption .handle { font-weight: 800; font-size: 16px; margin-bottom: 5px; cursor: pointer; }
     .caption .desc { font-size: 14px; line-height: 1.45; color: rgba(255,255,255,.95); }
-    .tag-iq {
-      display: inline-block; margin-top: 8px; font-size: 11px; font-weight: 700;
-      background: rgba(255,255,255,.14); padding: 3px 9px; border-radius: 999px;
-    }
 
-    /* Pages */
-    .page { padding: 14px 14px 30px; }
-    .card {
-      background: var(--surface); border: 1px solid var(--line);
-      border-radius: 16px; padding: 14px; margin-bottom: 12px;
+    /* Pages & Settings */
+    .page { padding: 14px 14px 32px; }
+    .topbar {
+      position: sticky; top: 0; z-index: 10;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 12px 14px; background: rgba(0,0,0,.92); backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--line);
     }
-    .btn {
-      background: var(--accent); color: #fff; border: 0;
-      border-radius: 11px; padding: 10px 14px; font-weight: 800; cursor: pointer;
+    .icon-btn {
+      background: var(--surface-2); color: #fff; border: 1px solid var(--line);
+      border-radius: 10px; padding: 7px 11px; font-size: 16px; cursor: pointer;
     }
+    .sec-title { font-size: 12px; font-weight: 800; color: var(--muted); margin: 16px 4px 8px; }
+    .menu-group { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; }
+    .menu-item {
+      width: 100%; background: none; border: 0; border-bottom: 1px solid var(--line);
+      color: #fff; padding: 14px; display: flex; align-items: center; justify-content: space-between;
+      font-size: 15px; font-weight: 600; cursor: pointer; text-align: right;
+    }
+    .menu-item:last-child { border-bottom: 0; }
+    .menu-left { display: flex; align-items: center; gap: 12px; }
+    .menu-sub { font-size: 12px; color: var(--muted); margin-left: 8px; }
+    .menu-arrow { color: var(--muted); font-size: 18px; }
+    .danger-text { color: var(--accent); }
+
+    /* Profile */
+    .profile-top { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 6px; margin-bottom: 12px; }
+    .profile-top img { width: 90px; height: 90px; border-radius: 50%; object-fit: cover; border: 2px solid #fff; background: var(--surface-2); }
+    .handle-ltr { direction: ltr; unicode-bidi: isolate; color: var(--muted); font-size: 13px; }
+    .pf-bio { font-size: 13px; color: #dcdce9; max-width: 300px; line-height: 1.5; }
+    .badge-priv { font-size: 11px; background: var(--surface-2); border: 1px solid var(--line); padding: 2px 8px; border-radius: 999px; color: var(--cyan); }
+    .stats { display: flex; gap: 26px; justify-content: center; margin: 6px 0; }
+    .stats div { text-align: center; }
+    .stats strong { display: block; font-size: 16px; }
+    .stats span { font-size: 12px; color: var(--muted); }
+    .pf-tabs { display: grid; grid-template-columns: 1fr 1fr; border-bottom: 1px solid var(--line); margin-top: 8px; }
+    .pf-tabs button { background: none; border: 0; color: var(--muted); padding: 11px; font-weight: 800; cursor: pointer; border-bottom: 2px solid transparent; }
+    .pf-tabs button.active { color: #fff; border-bottom-color: #fff; }
+    .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; margin-top: 8px; }
+    .tile { position: relative; aspect-ratio: 3/4; background: var(--surface); overflow: hidden; cursor: pointer; }
+    .tile video { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .tile-del { position: absolute; top: 6px; left: 6px; background: rgba(0,0,0,.75); color: #fff; border: 0; border-radius: 6px; padding: 3px 7px; font-size: 11px; cursor: pointer; }
+
+    .card { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 14px; margin-bottom: 12px; }
+    .btn { background: var(--accent); color: #fff; border: 0; border-radius: 11px; padding: 10px 14px; font-weight: 800; cursor: pointer; }
     .btn.sec { background: var(--surface-2); border: 1px solid var(--line); }
+    .btn.sm { padding: 6px 10px; font-size: 12px; }
     .field {
       width: 100%; padding: 11px 12px; border-radius: 11px;
       border: 1px solid var(--line); background: var(--surface-2);
       color: #fff; margin-top: 6px; margin-bottom: 12px; font-size: 14px;
     }
 
-    /* Profile */
-    .pf-topbar {
-      display: flex; align-items: center; justify-content: space-between;
-      padding-bottom: 12px; border-bottom: 1px solid var(--line); margin-bottom: 14px;
+    .acc-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 10px; border-radius: 12px; background: var(--surface-2); border: 1px solid var(--line);
     }
-    .icon-btn {
-      background: var(--surface-2); color: #fff; border: 1px solid var(--line);
-      border-radius: 10px; padding: 7px 11px; font-size: 16px; cursor: pointer;
-    }
-    .profile-top {
-      display: flex; flex-direction: column; align-items: center; text-align: center;
-      gap: 6px; margin-bottom: 12px;
-    }
-    .profile-top img {
-      width: 90px; height: 90px; border-radius: 50%;
-      object-fit: cover; border: 2px solid #fff; background: var(--surface-2);
-    }
-    .handle-ltr { direction: ltr; unicode-bidi: isolate; color: var(--muted); font-size: 13px; }
-    .pf-bio { font-size: 13px; color: #dcdce9; max-width: 300px; line-height: 1.5; }
-    .stats { display: flex; gap: 26px; justify-content: center; margin: 6px 0; }
-    .stats div { text-align: center; }
-    .stats strong { display: block; font-size: 16px; }
-    .stats span { font-size: 12px; color: var(--muted); }
-    .pf-tabs {
-      display: grid; grid-template-columns: 1fr 1fr;
-      border-bottom: 1px solid var(--line); margin-top: 8px;
-    }
-    .pf-tabs button {
-      background: none; border: 0; color: var(--muted); padding: 11px;
-      font-weight: 800; cursor: pointer; border-bottom: 2px solid transparent;
-    }
-    .pf-tabs button.active { color: #fff; border-bottom-color: #fff; }
-    .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; margin-top: 8px; }
-    .tile { position: relative; aspect-ratio: 3/4; background: var(--surface); overflow: hidden; cursor: pointer; }
-    .tile video { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .tile-del {
-      position: absolute; top: 6px; left: 6px;
-      background: rgba(0,0,0,.75); color: #fff; border: 0;
-      border-radius: 6px; padding: 3px 7px; font-size: 11px; cursor: pointer;
-    }
+    .acc-row.active { border-color: var(--accent); }
 
     /* Sheets */
     .backdrop { display: none; position: fixed; inset: 0; background: rgba(0,0,0,.62); z-index: 60; }
     .backdrop.open { display: block; }
     .sheet {
-      position: fixed; left: 0; right: 0; bottom: 0; max-height: 82vh;
+      position: fixed; left: 0; right: 0; bottom: 0; max-height: 85vh;
       background: var(--surface); border-radius: 20px 20px 0 0; z-index: 70;
       display: flex; flex-direction: column; transform: translateY(105%); transition: transform .22s ease;
     }
     .sheet.open { transform: translateY(0); }
-    .sheet-head {
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 13px 16px; border-bottom: 1px solid var(--line); font-weight: 800;
-    }
+    .sheet-head { display: flex; align-items: center; justify-content: space-between; padding: 13px 16px; border-bottom: 1px solid var(--line); font-weight: 800; }
     .sheet-body { padding: 14px 16px 24px; overflow-y: auto; flex: 1; }
     #cmt-sheet { height: 70vh; }
     #cmt-list { flex: 1; overflow-y: auto; padding: 12px 16px; display: flex; flex-direction: column; gap: 12px; }
@@ -194,19 +186,8 @@
     .cmt-row img { width: 34px; height: 34px; border-radius: 50%; object-fit: cover; }
     .cmt-user { font-size: 12px; color: var(--muted); font-weight: 700; }
     .cmt-txt { font-size: 14px; margin-top: 2px; }
-    #cmt-form {
-      display: flex; gap: 8px; padding: 10px 12px 14px;
-      border-top: 1px solid var(--line); background: #0b0b0e;
-    }
-    #cmt-input {
-      flex: 1; background: var(--surface-2); color: #fff;
-      border: 1px solid var(--line); border-radius: 999px;
-      padding: 10px 14px; font-size: 15px; outline: none;
-    }
-    .set-row {
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 13px 0; border-bottom: 1px solid var(--line);
-    }
+    #cmt-form { display: flex; gap: 8px; padding: 10px 12px 14px; border-top: 1px solid var(--line); background: #0b0b0e; }
+    #cmt-input { flex: 1; background: var(--surface-2); color: #fff; border: 1px solid var(--line); border-radius: 999px; padding: 10px 14px; font-size: 15px; outline: none; }
 
     /* Bottom Nav */
     nav {
@@ -214,16 +195,11 @@
       background: #000; border-top: 1px solid #1b1b22;
       display: grid; grid-template-columns: repeat(5, 1fr); z-index: 40;
     }
-    nav button {
-      background: none; border: 0; color: var(--muted);
-      font-size: 11px; font-weight: 700; cursor: pointer;
-      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
-    }
+    nav button { background: none; border: 0; color: var(--muted); font-size: 11px; font-weight: 700; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; }
     nav button.active { color: #fff; }
     .plus-pill {
       background: #fff; color: #000; width: 44px; height: 29px; border-radius: 9px;
-      display: flex; align-items: center; justify-content: center;
-      font-size: 21px; font-weight: 900;
+      display: flex; align-items: center; justify-content: center; font-size: 21px; font-weight: 900;
       box-shadow: -3px 0 0 var(--cyan), 3px 0 0 var(--accent);
     }
   </style>
@@ -232,12 +208,12 @@
   <div id="boot-error"></div>
 
   <div class="top-bar" id="top-bar">
-    <div class="brand-pill">MontTok IQ</div>
+    <button class="icon-glass" id="btn-search" title="بحث">🔍</button>
     <div class="top-tabs" id="top-tabs">
       <span data-feed="following">أتابعه</span>
       <span data-feed="foryou" class="active">لك</span>
     </div>
-    <span style="width:62px;"></span>
+    <button class="icon-glass" id="btn-feed-audio" title="الصوت">🔊</button>
   </div>
 
   <section id="view-home" class="view active"></section>
@@ -276,15 +252,18 @@
   </section>
 
   <section id="view-profile" class="view">
+    <div class="topbar">
+      <button class="icon-btn" id="pf-back-btn" style="display:none;">→</button>
+      <strong id="pf-bar-title">الملف الشخصي</strong>
+      <button class="icon-btn" id="pf-settings-btn" title="الإعدادات والخصوصية">☰</button>
+    </div>
     <div class="page">
-      <div class="pf-topbar">
-        <button class="icon-btn" id="pf-back-btn" style="display:none;">→</button>
-        <strong id="pf-bar-title">الملف الشخصي</strong>
-        <button class="icon-btn" id="pf-settings-btn" title="الإعدادات">☰</button>
-      </div>
       <div class="profile-top">
         <img id="pf-avatar" alt="صورة الحساب" />
-        <strong id="pf-name" style="font-size:19px;"></strong>
+        <div style="display:flex;align-items:center;gap:6px;">
+          <strong id="pf-name" style="font-size:19px;"></strong>
+          <span id="pf-priv" class="badge-priv" style="display:none;">خاص</span>
+        </div>
         <span id="pf-handle" class="handle-ltr"></span>
         <div id="pf-bio" class="pf-bio"></div>
         <div class="stats">
@@ -302,7 +281,119 @@
     </div>
   </section>
 
-  <!-- Comments -->
+  <!-- Full Settings Page -->
+  <section id="view-settings" class="view">
+    <div class="topbar">
+      <button class="icon-btn" id="set-back-btn">→</button>
+      <strong>الإعدادات والخصوصية</strong>
+      <span style="width:38px;"></span>
+    </div>
+    <div class="page">
+      <div class="sec-title">الحساب</div>
+      <div class="menu-group">
+        <button class="menu-item" id="m-accounts">
+          <span class="menu-left"><span>👥</span><span>إدارة الحسابات وتبديلها</span></span>
+          <span><span class="menu-sub" id="lbl-active-acc"></span><span class="menu-arrow">‹</span></span>
+        </button>
+        <button class="menu-item" id="m-create-acc">
+          <span class="menu-left"><span>➕</span><span>إنشاء حساب جديد</span></span>
+          <span class="menu-arrow">‹</span>
+        </button>
+        <button class="menu-item" id="m-edit-profile">
+          <span class="menu-left"><span>✏️</span><span>تعديل الملف الشخصي</span></span>
+          <span class="menu-arrow">‹</span>
+        </button>
+        <button class="menu-item" id="m-toggle-private">
+          <span class="menu-left"><span>🔒</span><span>خصوصية الحساب</span></span>
+          <span><span class="menu-sub" id="lbl-private">عام</span><span class="menu-arrow">‹</span></span>
+        </button>
+        <button class="menu-item" id="m-share-profile">
+          <span class="menu-left"><span>🔗</span><span>مشاركة الملف الشخصي</span></span>
+          <span class="menu-arrow">‹</span>
+        </button>
+      </div>
+
+      <div class="sec-title">النشاط والمحتوى</div>
+      <div class="menu-group">
+        <button class="menu-item" id="m-manage-posts">
+          <span class="menu-left"><span>🎬</span><span>إدارة المنشورات</span></span>
+          <span class="menu-arrow">‹</span>
+        </button>
+        <button class="menu-item" id="m-saved-posts">
+          <span class="menu-left"><span>🔖</span><span>المحفوظات</span></span>
+          <span class="menu-arrow">‹</span>
+        </button>
+      </div>
+
+      <div class="sec-title">التشغيل والبيانات</div>
+      <div class="menu-group">
+        <button class="menu-item" id="m-toggle-mute">
+          <span class="menu-left"><span>🔊</span><span>صوت الفيديوهات الافتراضي</span></span>
+          <span><span class="menu-sub" id="lbl-mute">يُفتح باللمس</span><span class="menu-arrow">‹</span></span>
+        </button>
+        <button class="menu-item" id="m-clear-cache">
+          <span class="menu-left"><span>🧹</span><span>تحرير المساحة / مسح الكاش</span></span>
+          <span class="menu-arrow">‹</span>
+        </button>
+        <button class="menu-item" id="m-logout">
+          <span class="menu-left danger-text"><span>🚪</span><span>تسجيل الخروج / تبديل الحساب</span></span>
+          <span class="menu-arrow">‹</span>
+        </button>
+        <button class="menu-item" id="m-reset-demo">
+          <span class="menu-left danger-text"><span>↺</span><span>إعادة ضبط البيانات التجريبية</span></span>
+          <span class="menu-arrow">‹</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Accounts Sheet -->
+  <div id="acc-backdrop" class="backdrop"></div>
+  <div id="acc-sheet" class="sheet" style="height:72vh;">
+    <div class="sheet-head">
+      <span>الحسابات وتبديل الحساب</span>
+      <button id="acc-close" style="background:none;border:0;color:#fff;font-size:20px;cursor:pointer;">✕</button>
+    </div>
+    <div class="sheet-body">
+      <div id="acc-list" style="display:flex;flex-direction:column;gap:10px;margin-bottom:14px;"></div>
+      <button class="btn" style="width:100%;" id="acc-open-create">+ إنشاء حساب جديد</button>
+    </div>
+  </div>
+
+  <!-- Create Account Sheet -->
+  <div id="reg-backdrop" class="backdrop"></div>
+  <div id="reg-sheet" class="sheet" style="height:78vh;">
+    <div class="sheet-head">
+      <span>إنشاء حساب جديد</span>
+      <button id="reg-close" style="background:none;border:0;color:#fff;font-size:20px;cursor:pointer;">✕</button>
+    </div>
+    <form id="reg-form" class="sheet-body">
+      <label style="font-size:13px;color:var(--muted);">صورة الحساب (اختياري)</label>
+      <input id="reg-ava" type="file" accept="image/*" class="field" />
+      <label style="font-size:13px;color:var(--muted);">الاسم الكامل</label>
+      <input id="reg-name" type="text" class="field" placeholder="مثال: أحمد العراقي" required />
+      <label style="font-size:13px;color:var(--muted);">المعرّف (بدون @)</label>
+      <input id="reg-handle" type="text" class="field" dir="ltr" placeholder="ahmed_iq" required />
+      <label style="font-size:13px;color:var(--muted);">البايو</label>
+      <textarea id="reg-bio" rows="2" class="field" placeholder="نبذة مختصرة..."></textarea>
+      <button type="submit" class="btn" style="width:100%;">إنشاء والدخول للحساب</button>
+    </form>
+  </div>
+
+  <!-- Search Sheet -->
+  <div id="srch-backdrop" class="backdrop"></div>
+  <div id="srch-sheet" class="sheet" style="height:68vh;">
+    <div class="sheet-head">
+      <span>بحث في MontTok</span>
+      <button id="srch-close" style="background:none;border:0;color:#fff;font-size:20px;cursor:pointer;">✕</button>
+    </div>
+    <div class="sheet-body">
+      <input id="srch-input" type="text" class="field" placeholder="ابحث عن مقطع أو هاشتاغ أو حساب..." />
+      <div id="srch-results" style="display:flex;flex-direction:column;gap:10px;"></div>
+    </div>
+  </div>
+
+  <!-- Comments Sheet -->
   <div id="cmt-backdrop" class="backdrop"></div>
   <div id="cmt-sheet" class="sheet">
     <div class="sheet-head">
@@ -316,7 +407,7 @@
     </form>
   </div>
 
-  <!-- Edit Profile -->
+  <!-- Edit Profile Sheet -->
   <div id="edit-backdrop" class="backdrop"></div>
   <div id="edit-sheet" class="sheet">
     <div class="sheet-head">
@@ -336,29 +427,6 @@
     </form>
   </div>
 
-  <!-- Settings -->
-  <div id="set-backdrop" class="backdrop"></div>
-  <div id="set-sheet" class="sheet">
-    <div class="sheet-head">
-      <span>الإعدادات والخصوصية</span>
-      <button id="set-close" style="background:none;border:0;color:#fff;font-size:20px;cursor:pointer;">✕</button>
-    </div>
-    <div class="sheet-body">
-      <div class="set-row">
-        <span>كتم صوت الفيديوهات تلقائياً</span>
-        <input id="set-mute" type="checkbox" style="transform:scale(1.3);" />
-      </div>
-      <div class="set-row">
-        <span>تعديل الملف الشخصي</span>
-        <button class="btn sec" id="set-open-edit">فتح</button>
-      </div>
-      <div class="set-row" style="border-bottom:0;">
-        <span>إعادة ضبط البيانات التجريبية</span>
-        <button class="btn" id="set-reset">إعادة ضبط</button>
-      </div>
-    </div>
-  </div>
-
   <nav>
     <button data-tab="home" class="active"><span>🏠</span><span>الرئيسية</span></button>
     <button data-tab="friends"><span>👥</span><span>الأصدقاء</span></button>
@@ -373,24 +441,29 @@
         const box = document.getElementById("boot-error");
         if (!box) return;
         box.style.display = "block";
-        box.innerHTML = "<strong>تنبيه تشغيل:</strong> " + String(e.message || "خطأ غير متوقع") +
-          '<br><br><button class="btn" onclick="localStorage.clear();location.reload();">إعادة تشغيل نظيفة</button>';
+        box.innerHTML = "<strong>تنبيه تشغيل:</strong> " + String(e.message || "خطأ") +
+          '<br><br><button class="btn" onclick="localStorage.clear();location.reload();">إعادة تشغيل</button>';
       });
 
       const AVA = (bg, fg, label) => "data:image/svg+xml;utf8," + encodeURIComponent(
         `<svg xmlns="http://www.w3.org/2000/svg" width="140" height="140"><rect width="140" height="140" fill="${bg}"/><circle cx="70" cy="52" r="26" fill="${fg}"/><rect x="28" y="88" width="84" height="38" rx="19" fill="${fg}"/><text x="70" y="135" font-size="14" text-anchor="middle" fill="#fff">${label}</text></svg>`
       );
 
-      const DEFAULT_USERS = () => ({
-        me: { id: "me", name: "أبو مكة", handle: "@monttok", bio: "منصة محتوى عراقي تجريبية — MontTok", avatar: AVA("#1f1f2b", "#fe2c55", "MK"), followers: 120 },
-        ali: { id: "ali", name: "علي الأنباري", handle: "@ali_anbar", bio: "مقاطع وصناع محتوى", avatar: AVA("#162436", "#25f4ee", "ALI"), followers: 480 },
-        sara: { id: "sara", name: "سارة", handle: "@sara_v", bio: "تصوير وإخراج", avatar: AVA("#31192b", "#f472b6", "SAR"), followers: 910 }
+      const BASE_USERS = () => ({
+        me: { id: "me", name: "أبو مكة", handle: "@monttok", bio: "منصة محتوى عراقي تجريبية — MontTok", avatar: AVA("#1f1f2b", "#fe2c55", "MK"), followers: 120, isPrivate: false },
+        ali: { id: "ali", name: "علي الأنباري", handle: "@ali_anbar", bio: "مقاطع وصناع محتوى", avatar: AVA("#162436", "#25f4ee", "ALI"), followers: 480, isPrivate: false },
+        sara: { id: "sara", name: "سارة", handle: "@sara_v", bio: "تصوير وإخراج", avatar: AVA("#31192b", "#f472b6", "SAR"), followers: 910, isPrivate: false }
       });
 
-      const KEY = "monttok_tt_v4";
+      const KEY = "monttok_tt_v8";
       const initState = () => ({
-        feedMode: "foryou", pfTab: "videos", muted: true,
-        following: ["ali"], viewingUserId: "me", meProfile: DEFAULT_USERS().me,
+        feedMode: "foryou",
+        pfTab: "videos",
+        audioUnlocked: false,
+        activeAccountId: "me",
+        viewingUserId: "me",
+        following: ["ali"],
+        accounts: BASE_USERS(),
         posts: [
           {
             id: "p1", userId: "ali", title: "عرض تجريبي لمنصة MontTok العراقية #Iraq #MontTok",
@@ -411,21 +484,13 @@
       try {
         const raw = JSON.parse(localStorage.getItem(KEY) || "{}");
         state = { ...initState(), ...(raw && typeof raw === "object" ? raw : {}) };
-        if (!Array.isArray(state.posts)) state.posts = initState().posts;
-        if (!Array.isArray(state.messages)) state.messages = initState().messages;
-        if (!Array.isArray(state.following)) state.following = ["ali"];
-      } catch {
-        state = initState();
-      }
+        state.accounts = { ...BASE_USERS(), ...(state.accounts || {}) };
+        if (!state.accounts[state.activeAccountId]) state.activeAccountId = "me";
+      } catch { state = initState(); }
 
-      const USERS = DEFAULT_USERS();
-      USERS.me = { ...USERS.me, ...(state.meProfile || {}) };
       let activePostId = null;
-
-      const saveState = () => {
-        state.meProfile = USERS.me;
-        try { localStorage.setItem(KEY, JSON.stringify(state)); } catch {}
-      };
+      const currentUser = () => state.accounts[state.activeAccountId] || state.accounts.me;
+      const saveState = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch {} };
       const esc = s => String(s ?? "").replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
 
       function setSheet(prefix, open) {
@@ -433,16 +498,17 @@
         document.getElementById(prefix + "-sheet")?.classList.toggle("open", open);
       }
 
-      function switchTab(tab) {
+      function showView(id, navTab = null) {
         document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
-        document.querySelectorAll("nav button").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
-        document.getElementById("view-" + tab)?.classList.add("active");
-        document.getElementById("top-bar").style.display = tab === "home" ? "flex" : "none";
-        if (tab === "profile") {
-          state.viewingUserId = "me";
-          document.getElementById("pf-back-btn").style.display = "none";
-          renderProfile();
-        }
+        document.getElementById(id)?.classList.add("active");
+        document.getElementById("top-bar").style.display = id === "view-home" ? "flex" : "none";
+        if (navTab) document.querySelectorAll("nav button").forEach(b => b.classList.toggle("active", b.dataset.tab === navTab));
+        if (id === "view-home") attachScrollAudio();
+      }
+
+      function switchTab(tab) {
+        showView("view-" + tab, tab);
+        if (tab === "profile") { state.viewingUserId = state.activeAccountId; document.getElementById("pf-back-btn").style.display = "none"; renderProfile(); }
         if (tab === "friends") renderFriends();
         if (tab === "inbox") renderInbox();
       }
@@ -455,152 +521,258 @@
           saveState(); renderFeed();
         });
       });
-      document.querySelectorAll("#pf-tabs button").forEach(btn => {
-        btn.addEventListener("click", () => {
-          state.pfTab = btn.dataset.pftab;
-          document.querySelectorAll("#pf-tabs button").forEach(x => x.classList.toggle("active", x === btn));
-          renderProfile();
+
+      /* Audio + auto-mute off-screen videos */
+      let io = null;
+      function attachScrollAudio() {
+        const home = document.getElementById("view-home");
+        if (!home || !("IntersectionObserver" in window)) return;
+        if (io) io.disconnect();
+        io = new IntersectionObserver((entries) => {
+          entries.forEach(en => {
+            const v = en.target.querySelector("video");
+            if (!v) return;
+            if (en.isIntersecting && en.intersectionRatio > 0.6) {
+              v.muted = !state.audioUnlocked;
+              v.play().catch(() => {});
+            } else {
+              v.muted = true;
+            }
+          });
+        }, { root: home, threshold: [0.6] });
+        home.querySelectorAll(".post").forEach(p => io.observe(p));
+      }
+
+      function syncAudioLabels() {
+        const icon = state.audioUnlocked ? "🔊" : "🔇";
+        document.getElementById("btn-feed-audio").textContent = icon;
+        document.getElementById("lbl-mute").textContent = state.audioUnlocked ? "صوت مفعّل" : "يُفتح باللمس";
+      }
+
+      function applyAudioToVideos() {
+        document.querySelectorAll("#view-home video").forEach(v => {
+          v.muted = !state.audioUnlocked;
+          if (state.audioUnlocked) v.play().catch(() => {});
         });
+        syncAudioLabels();
+      }
+
+      document.getElementById("btn-feed-audio").onclick = () => { state.audioUnlocked = !state.audioUnlocked; saveState(); applyAudioToVideos(); };
+      window.togglePostAudio = (btn) => {
+        const v = btn.closest(".post")?.querySelector("video");
+        if (!v) return;
+        state.audioUnlocked = v.muted;
+        v.muted = !v.muted;
+        v.play().catch(() => {});
+        saveState(); applyAudioToVideos();
+      };
+
+      /* Settings & Accounts */
+      function syncSettingsLabels() {
+        const u = currentUser();
+        document.getElementById("lbl-active-acc").textContent = u.handle;
+        document.getElementById("lbl-private").textContent = u.isPrivate ? "خاص" : "عام";
+        syncAudioLabels();
+      }
+
+      document.getElementById("pf-settings-btn").onclick = () => { syncSettingsLabels(); showView("view-settings", "profile"); };
+      document.getElementById("set-back-btn").onclick = () => switchTab("profile");
+      document.getElementById("m-edit-profile").onclick = () => openEditProfile();
+      document.getElementById("m-create-acc").onclick = () => setSheet("reg", true);
+      document.getElementById("acc-open-create").onclick = () => { setSheet("acc", false); setSheet("reg", true); };
+      document.getElementById("m-accounts").onclick = () => { renderAccountsList(); setSheet("acc", true); };
+      document.getElementById("acc-backdrop").onclick = () => setSheet("acc", false);
+      document.getElementById("acc-close").onclick = () => setSheet("acc", false);
+      document.getElementById("reg-backdrop").onclick = () => setSheet("reg", false);
+      document.getElementById("reg-close").onclick = () => setSheet("reg", false);
+
+      document.getElementById("m-toggle-private").onclick = () => {
+        const u = currentUser();
+        u.isPrivate = !u.isPrivate;
+        saveState(); syncSettingsLabels(); renderProfile();
+      };
+      document.getElementById("m-share-profile").onclick = () => {
+        navigator.clipboard?.writeText(location.href.split("?")[0]).catch(() => {});
+        alert("تم نسخ رابط الملف الشخصي");
+      };
+      document.getElementById("m-manage-posts").onclick = () => { state.pfTab = "videos"; switchTab("profile"); };
+      document.getElementById("m-saved-posts").onclick = () => { state.pfTab = "saved"; switchTab("profile"); };
+      document.getElementById("m-toggle-mute").onclick = () => { state.audioUnlocked = !state.audioUnlocked; saveState(); applyAudioToVideos(); };
+      document.getElementById("m-clear-cache").onclick = () => { saveState(); alert("تم تحرير الذاكرة المؤقتة"); };
+      document.getElementById("m-logout").onclick = () => {
+        if (confirm("تسجيل الخروج من الحساب الحالي وفتح قائمة الحسابات؟")) {
+          renderAccountsList(); setSheet("acc", true);
+        }
+      };
+      document.getElementById("m-reset-demo").onclick = () => {
+        if (confirm("إعادة ضبط البيانات التجريبية؟")) { localStorage.removeItem(KEY); location.reload(); }
+      };
+
+      function renderAccountsList() {
+        const box = document.getElementById("acc-list");
+        box.innerHTML = Object.values(state.accounts).map(u => {
+          const isCur = u.id === state.activeAccountId;
+          return `
+            <div class="acc-row ${isCur ? "active" : ""}">
+              <div style="display:flex;align-items:center;gap:10px;">
+                <img src="${u.avatar}" style="width:44px;height:44px;border-radius:50%;object-fit:cover;" />
+                <div><strong>${esc(u.name)}</strong><div class="handle-ltr">${esc(u.handle)}</div></div>
+              </div>
+              ${isCur
+                ? `<span style="color:var(--cyan);font-size:12px;font-weight:800;">الحالي</span>`
+                : `<button class="btn sm" onclick="switchAccount('${u.id}')">تبديل</button>`}
+            </div>
+          `;
+        }).join("");
+      }
+
+      window.switchAccount = (id) => {
+        if (!state.accounts[id]) return;
+        state.activeAccountId = id;
+        state.viewingUserId = id;
+        saveState(); setSheet("acc", false); syncSettingsLabels(); renderFeed(); renderProfile(); renderFriends();
+      };
+
+      document.getElementById("reg-form").onsubmit = (e) => {
+        e.preventDefault();
+        const name = document.getElementById("reg-name").value.trim() || "مستخدم جديد";
+        const handleRaw = (document.getElementById("reg-handle").value.trim().replace(/^@/, "") || "user_" + Date.now().toString().slice(-4));
+        const bio = document.getElementById("reg-bio").value.trim();
+        const id = "u_" + Date.now();
+        const finish = (avatar) => {
+          state.accounts[id] = { id, name, handle: "@" + handleRaw, bio, avatar, followers: 0, isPrivate: false };
+          state.activeAccountId = id;
+          state.viewingUserId = id;
+          saveState();
+          e.target.reset();
+          setSheet("reg", false);
+          syncSettingsLabels(); renderFeed(); renderProfile(); renderFriends();
+          switchTab("profile");
+        };
+        const file = document.getElementById("reg-ava").files?.[0];
+        if (file) {
+          const r = new FileReader();
+          r.onload = () => finish(String(r.result));
+          r.readAsDataURL(file);
+        } else {
+          finish(AVA("#1a2433", "#25f4ee", name.slice(0, 2).toUpperCase()));
+        }
+      };
+
+      /* Search */
+      document.getElementById("btn-search").onclick = () => { setSheet("srch", true); renderSearch(""); setTimeout(() => document.getElementById("srch-input").focus(), 100); };
+      document.getElementById("srch-backdrop").onclick = () => setSheet("srch", false);
+      document.getElementById("srch-close").onclick = () => setSheet("srch", false);
+      document.getElementById("srch-input").oninput = (e) => renderSearch(e.target.value.trim());
+      function renderSearch(q) {
+        const box = document.getElementById("srch-results");
+        const matches = state.posts.filter(p => !q || p.title.toLowerCase().includes(q.toLowerCase()));
+        box.innerHTML = matches.length
+          ? matches.map(p => `<div class="card" style="margin:0;cursor:pointer;" onclick="setSheet('srch',false);switchTab('home');"><strong>${esc((state.accounts[p.userId]||currentUser()).name)}</strong><div style="color:var(--muted);font-size:13px;">${esc(p.title)}</div></div>`).join("")
+          : `<div style="color:var(--muted);text-align:center;">لا توجد نتائج</div>`;
+      }
+
+      /* Profile & Feed */
+      document.querySelectorAll("#pf-tabs button").forEach(btn => {
+        btn.addEventListener("click", () => { state.pfTab = btn.dataset.pftab; renderProfile(); });
       });
 
       window.openUserProfile = (userId, fromFeed = false) => {
         state.viewingUserId = userId;
-        document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
-        document.getElementById("view-profile").classList.add("active");
-        document.getElementById("top-bar").style.display = "none";
+        showView("view-profile", fromFeed ? "home" : "friends");
         document.getElementById("pf-back-btn").style.display = fromFeed ? "inline-flex" : "none";
         renderProfile();
       };
       document.getElementById("pf-back-btn").onclick = () => switchTab("home");
 
       window.toggleFollow = (userId) => {
-        if (userId === "me") return;
-        state.following = state.following.includes(userId)
-          ? state.following.filter(x => x !== userId)
-          : [...state.following, userId];
+        if (userId === state.activeAccountId) return;
+        state.following = state.following.includes(userId) ? state.following.filter(x => x !== userId) : [...state.following, userId];
         saveState(); renderFeed(); renderProfile(); renderFriends();
       };
-      window.toggleLike = (id) => {
-        const p = state.posts.find(x => x.id === id);
-        if (!p) return;
-        p.liked = !p.liked; p.likes += p.liked ? 1 : -1;
-        saveState(); renderFeed();
-      };
-      window.toggleSave = (id) => {
-        const p = state.posts.find(x => x.id === id);
-        if (!p) return;
-        p.saved = !p.saved;
-        saveState(); renderFeed(); renderProfile();
-      };
-      window.deletePost = (id) => {
-        state.posts = state.posts.filter(x => x.id !== id);
-        saveState(); renderFeed(); renderProfile();
-      };
+      window.toggleLike = (id) => { const p = state.posts.find(x => x.id === id); if (!p) return; p.liked = !p.liked; p.likes += p.liked ? 1 : -1; saveState(); renderFeed(); };
+      window.toggleSave = (id) => { const p = state.posts.find(x => x.id === id); if (!p) return; p.saved = !p.saved; saveState(); renderFeed(); renderProfile(); };
+      window.deletePost = (id) => { state.posts = state.posts.filter(x => x.id !== id); saveState(); renderFeed(); renderProfile(); };
 
-      window.openComments = (id) => {
-        activePostId = id; renderComments(); setSheet("cmt", true);
-        setTimeout(() => document.getElementById("cmt-input").focus(), 120);
-      };
+      /* Comments */
+      window.openComments = (id) => { activePostId = id; renderComments(); setSheet("cmt", true); setTimeout(() => document.getElementById("cmt-input").focus(), 120); };
       document.getElementById("cmt-backdrop").onclick = () => setSheet("cmt", false);
       document.getElementById("cmt-close").onclick = () => setSheet("cmt", false);
-
       function renderComments() {
-        const p = state.posts.find(x => x.id === activePostId);
-        if (!p) return;
+        const p = state.posts.find(x => x.id === activePostId); if (!p) return;
         document.getElementById("cmt-title").textContent = `${p.comments.length} تعليق`;
         const list = document.getElementById("cmt-list");
         list.innerHTML = p.comments.length
-          ? p.comments.map(c => {
-              const u = USERS[c.userId] || USERS.me;
-              return `<div class="cmt-row"><img src="${u.avatar}" /><div><div class="cmt-user">${esc(u.name)}</div><div class="cmt-txt">${esc(c.text)}</div></div></div>`;
-            }).join("")
+          ? p.comments.map(c => { const u = state.accounts[c.userId] || currentUser(); return `<div class="cmt-row"><img src="${u.avatar}" /><div><div class="cmt-user">${esc(u.name)}</div><div class="cmt-txt">${esc(c.text)}</div></div></div>`; }).join("")
           : `<div style="color:var(--muted);text-align:center;padding:24px 0;">كن أول من يعلق</div>`;
         list.scrollTop = list.scrollHeight;
       }
-
       document.getElementById("cmt-form").onsubmit = (e) => {
-        e.preventDefault();
-        const inp = document.getElementById("cmt-input");
-        const val = inp.value.trim();
-        const p = state.posts.find(x => x.id === activePostId);
-        if (!val || !p) return;
-        p.comments.push({ userId: "me", text: val });
-        inp.value = "";
-        saveState(); renderComments(); renderFeed();
+        e.preventDefault(); const inp = document.getElementById("cmt-input"); const val = inp.value.trim();
+        const p = state.posts.find(x => x.id === activePostId); if (!val || !p) return;
+        p.comments.push({ userId: state.activeAccountId, text: val }); inp.value = ""; saveState(); renderComments(); renderFeed();
       };
 
+      /* Edit Profile */
       function openEditProfile() {
-        document.getElementById("edit-name").value = USERS.me.name;
-        document.getElementById("edit-handle").value = USERS.me.handle.replace(/^@/, "");
-        document.getElementById("edit-bio").value = USERS.me.bio || "";
+        const u = currentUser();
+        document.getElementById("edit-name").value = u.name;
+        document.getElementById("edit-handle").value = u.handle.replace(/^@/, "");
+        document.getElementById("edit-bio").value = u.bio || "";
         setSheet("edit", true);
       }
       document.getElementById("edit-backdrop").onclick = () => setSheet("edit", false);
       document.getElementById("edit-close").onclick = () => setSheet("edit", false);
       document.getElementById("edit-form").onsubmit = (e) => {
         e.preventDefault();
-        USERS.me.name = document.getElementById("edit-name").value.trim() || "أبو مكة";
-        const h = document.getElementById("edit-handle").value.trim().replace(/^@/, "") || "monttok";
-        USERS.me.handle = "@" + h;
-        USERS.me.bio = document.getElementById("edit-bio").value.trim();
+        const u = currentUser();
+        u.name = document.getElementById("edit-name").value.trim() || "أبو مكة";
+        u.handle = "@" + (document.getElementById("edit-handle").value.trim().replace(/^@/, "") || "monttok");
+        u.bio = document.getElementById("edit-bio").value.trim();
         const file = document.getElementById("edit-ava").files?.[0];
         if (file) {
           const r = new FileReader();
-          r.onload = () => { USERS.me.avatar = String(r.result); saveState(); renderProfile(); renderFeed(); setSheet("edit", false); };
+          r.onload = () => { u.avatar = String(r.result); saveState(); syncSettingsLabels(); renderProfile(); renderFeed(); setSheet("edit", false); };
           r.readAsDataURL(file);
-        } else {
-          saveState(); renderProfile(); renderFeed(); setSheet("edit", false);
-        }
+        } else { saveState(); syncSettingsLabels(); renderProfile(); renderFeed(); setSheet("edit", false); }
       };
-
-      document.getElementById("pf-settings-btn").onclick = () => {
-        document.getElementById("set-mute").checked = !!state.muted;
-        setSheet("set", true);
-      };
-      document.getElementById("set-backdrop").onclick = () => setSheet("set", false);
-      document.getElementById("set-close").onclick = () => setSheet("set", false);
-      document.getElementById("set-mute").onchange = (e) => { state.muted = e.target.checked; saveState(); renderFeed(); };
-      document.getElementById("set-open-edit").onclick = () => { setSheet("set", false); openEditProfile(); };
-      document.getElementById("set-reset").onclick = () => { localStorage.removeItem(KEY); location.reload(); };
 
       function renderFeed() {
         const home = document.getElementById("view-home");
-        const list = state.feedMode === "following"
-          ? state.posts.filter(p => state.following.includes(p.userId) || p.userId === "me")
-          : state.posts;
-        if (!list.length) {
-          home.innerHTML = `<div style="margin:auto;color:var(--muted);text-align:center;padding:24px;">لا توجد مقاطع حالياً</div>`;
-          return;
-        }
+        const list = state.feedMode === "following" ? state.posts.filter(p => state.following.includes(p.userId) || p.userId === state.activeAccountId) : state.posts;
+        if (!list.length) { home.innerHTML = `<div style="margin:auto;color:var(--muted);text-align:center;padding:24px;">لا توجد مقاطع حالياً</div>`; return; }
         home.innerHTML = list.map(p => {
-          const u = USERS[p.userId] || USERS.me;
+          const u = state.accounts[p.userId] || currentUser();
           const isFollow = state.following.includes(u.id);
           return `
             <article class="post">
-              <video src="${p.src}" playsinline loop ${state.muted ? "muted" : ""} autoplay></video>
+              <video src="${p.src}" playsinline loop ${state.audioUnlocked ? "" : "muted"} autoplay></video>
               <div class="post-grad"></div>
               <div class="rail">
                 <div class="avatar-wrap" onclick="openUserProfile('${u.id}', true)">
                   <img src="${u.avatar}" alt="${esc(u.name)}" />
-                  ${u.id !== "me" ? `<div class="follow-plus ${isFollow ? "following" : ""}" onclick="event.stopPropagation();toggleFollow('${u.id}')">${isFollow ? "✓" : "+"}</div>` : ""}
+                  ${u.id !== state.activeAccountId ? `<div class="follow-plus ${isFollow ? "following" : ""}" onclick="event.stopPropagation();toggleFollow('${u.id}')">${isFollow ? "✓" : "+"}</div>` : ""}
                 </div>
                 <button class="rail-btn ${p.liked ? "liked" : ""}" onclick="toggleLike('${p.id}')"><span class="rail-ico">♥</span><span class="rail-cnt">${p.likes}</span></button>
                 <button class="rail-btn" onclick="openComments('${p.id}')"><span class="rail-ico">💬</span><span class="rail-cnt">${p.comments.length}</span></button>
                 <button class="rail-btn ${p.saved ? "saved" : ""}" onclick="toggleSave('${p.id}')"><span class="rail-ico">🔖</span><span class="rail-cnt">${p.saved ? "محفوظ" : "حفظ"}</span></button>
-                ${p.userId === "me" ? `<button class="rail-btn" onclick="deletePost('${p.id}')"><span class="rail-ico">🗑</span><span class="rail-cnt">حذف</span></button>` : ""}
+                <button class="rail-btn" onclick="togglePostAudio(this)"><span class="rail-ico">${state.audioUnlocked ? "🔊" : "🔇"}</span><span class="rail-cnt">صوت</span></button>
+                ${p.userId === state.activeAccountId ? `<button class="rail-btn" onclick="deletePost('${p.id}')"><span class="rail-ico">🗑</span><span class="rail-cnt">حذف</span></button>` : ""}
               </div>
               <div class="caption">
                 <div class="handle" onclick="openUserProfile('${u.id}', true)">${esc(u.name)}</div>
                 <div class="desc">${esc(p.title)}</div>
-                <span class="tag-iq">نسخة عرض تجريبية</span>
               </div>
             </article>
           `;
         }).join("");
+        syncAudioLabels();
+        attachScrollAudio();
       }
 
       function renderProfile() {
-        const u = USERS[state.viewingUserId] || USERS.me;
+        const u = state.accounts[state.viewingUserId] || currentUser();
+        const isMine = u.id === state.activeAccountId;
         const mine = state.posts.filter(p => p.userId === u.id);
         const saved = state.posts.filter(p => p.saved);
         const totalLikes = mine.reduce((a, b) => a + b.likes, 0);
@@ -608,57 +780,54 @@
         document.getElementById("pf-bar-title").textContent = u.name;
         document.getElementById("pf-avatar").src = u.avatar;
         document.getElementById("pf-name").textContent = u.name;
+        document.getElementById("pf-priv").style.display = u.isPrivate ? "inline-block" : "none";
         document.getElementById("pf-handle").textContent = u.handle;
         document.getElementById("pf-bio").textContent = u.bio || "";
         document.getElementById("pf-following").textContent = state.following.length;
         document.getElementById("pf-followers").textContent = u.followers + (isFollow ? 1 : 0);
         document.getElementById("pf-likes").textContent = totalLikes;
-
         const actions = document.getElementById("pf-actions");
-        if (u.id === "me") {
-          actions.innerHTML = `<button class="btn sec" id="btn-edit-pf">تعديل الملف الشخصي</button>`;
+        if (isMine) {
+          actions.innerHTML = `<button class="btn sec" id="btn-edit-pf">تعديل الملف الشخصي</button><button class="btn sec" id="btn-switch-acc">تبديل الحساب</button>`;
           document.getElementById("btn-edit-pf").onclick = openEditProfile;
+          document.getElementById("btn-switch-acc").onclick = () => { renderAccountsList(); setSheet("acc", true); };
         } else {
           actions.innerHTML = `<button class="btn" onclick="toggleFollow('${u.id}')">${isFollow ? "متابَع ✓" : "متابعة"}</button>`;
         }
-        const showList = (u.id === "me" && state.pfTab === "saved") ? saved : mine;
-        document.getElementById("pf-tabs").style.display = u.id === "me" ? "grid" : "none";
+        const showList = (isMine && state.pfTab === "saved") ? saved : mine;
+        document.getElementById("pf-tabs").style.display = isMine ? "grid" : "none";
+        document.querySelectorAll("#pf-tabs button").forEach(x => x.classList.toggle("active", x.dataset.pftab === state.pfTab));
         document.getElementById("pf-grid").innerHTML = showList.length
-          ? showList.map(p => `<div class="tile" onclick="switchTab('home')"><video src="${p.src}" muted playsinline></video>${p.userId === "me" ? `<button class="tile-del" onclick="event.stopPropagation();deletePost('${p.id}')">حذف</button>` : ""}</div>`).join("")
+          ? showList.map(p => `<div class="tile" onclick="switchTab('home')"><video src="${p.src}" muted playsinline></video>${p.userId === state.activeAccountId ? `<button class="tile-del" onclick="event.stopPropagation();deletePost('${p.id}')">حذف</button>` : ""}</div>`).join("")
           : `<div style="grid-column:1/-1;text-align:center;color:var(--muted);padding:24px 0;">لا توجد مقاطع هنا</div>`;
       }
 
       function renderFriends() {
-        document.getElementById("friends-list").innerHTML = Object.values(USERS).filter(u => u.id !== "me").map(u => {
+        document.getElementById("friends-list").innerHTML = Object.values(state.accounts).filter(u => u.id !== state.activeAccountId).map(u => {
           const isFollow = state.following.includes(u.id);
-          return `<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;"><div style="display:flex;align-items:center;gap:10px;cursor:pointer;" onclick="openUserProfile('${u.id}', false)"><img src="${u.avatar}" style="width:46px;height:46px;border-radius:50%;object-fit:cover;" /><div><strong>${esc(u.name)}</strong><div class="handle-ltr">${u.handle}</div></div></div><button class="btn ${isFollow ? "sec" : ""}" onclick="toggleFollow('${u.id}')">${isFollow ? "متابَع" : "متابعة"}</button></div>`;
+          return `<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;"><div style="display:flex;align-items:center;gap:10px;cursor:pointer;" onclick="openUserProfile('${u.id}', false)"><img src="${u.avatar}" style="width:46px;height:46px;border-radius:50%;object-fit:cover;" /><div><strong>${esc(u.name)}</strong><div class="handle-ltr">${esc(u.handle)}</div></div></div><button class="btn ${isFollow ? "sec" : ""}" onclick="toggleFollow('${u.id}')">${isFollow ? "متابَع" : "متابعة"}</button></div>`;
         }).join("");
       }
 
       function renderInbox() {
-        document.getElementById("msg-list").innerHTML = state.messages
-          .map(m => `<div style="background:var(--surface-2);padding:10px 12px;border-radius:10px;">${esc(m)}</div>`).join("");
+        document.getElementById("msg-list").innerHTML = state.messages.map(m => `<div style="background:var(--surface-2);padding:10px 12px;border-radius:10px;">${esc(m)}</div>`).join("");
       }
 
       document.getElementById("msg-form").onsubmit = (e) => {
-        e.preventDefault();
-        const inp = document.getElementById("msg-input");
-        const val = inp.value.trim();
-        if (!val) return;
-        state.messages.push(val); inp.value = "";
-        saveState(); renderInbox();
+        e.preventDefault(); const inp = document.getElementById("msg-input"); const val = inp.value.trim(); if (!val) return;
+        state.messages.push(val); inp.value = ""; saveState(); renderInbox();
       };
 
       document.getElementById("up-btn").onclick = () => {
         const title = document.getElementById("up-title").value.trim() || "مقطع جديد";
         const file = document.getElementById("up-file").files?.[0];
         if (!file) { alert("اختر فيديو"); return; }
-        state.posts.unshift({ id: "p-" + Date.now(), userId: "me", title, src: URL.createObjectURL(file), likes: 0, liked: false, saved: false, comments: [] });
-        saveState();
-        document.getElementById("up-title").value = ""; document.getElementById("up-file").value = "";
+        state.posts.unshift({ id: "p-" + Date.now(), userId: state.activeAccountId, title, src: URL.createObjectURL(file), likes: 0, liked: false, saved: false, comments: [] });
+        saveState(); document.getElementById("up-title").value = ""; document.getElementById("up-file").value = "";
         switchTab("home"); renderFeed();
       };
 
+      syncSettingsLabels();
       renderFeed();
       renderProfile();
     })();
